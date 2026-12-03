@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c0d10">
 <meta name="description" content="SpotMe: Trainingsplan, Satz-Tracker mit Pausentimer, Verlauf, Gewicht und Fortschrittsfotos.">
-<title>SpotMe</title>
+<title>SPOT.ME</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -343,6 +343,79 @@ select.inp { appearance: none; background-image: linear-gradient(45deg, transpar
 .slider .lab { position: absolute; bottom: 10px; background: rgba(0, 0, 0, .6); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 8px; }
 .slider .lab.l { left: 10px; } .slider .lab.r { right: 10px; }
 
+/* ===== SPOT.ME v3 ===== */
+header.top .sub { display: flex; align-items: center; gap: 8px; }
+header.top .sub .wm { height: 17px; width: auto; flex: none; }
+.sub-date { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-card .ex-list li { display: block; padding: 4px 0; }
+.day-card .ex-list li b { display: block; }
+.day-card .ex-list .il { display: block; font-size: 12px; color: var(--mu); margin-top: 1px; }
+.wdot { width: 26px; height: 26px; margin: 4px auto 0; border-radius: 9px; background: var(--s3); display: grid; place-items: center; color: var(--on-acc); }
+.wdot.s { background: var(--acc); }
+.wdot.x { box-shadow: inset 0 0 0 2.5px var(--acc); background: transparent; }
+.wdot.s.x { background: var(--acc); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--acc); }
+.wdot.today { outline: 2px solid var(--tx); outline-offset: 2px; }
+.wdot.s.x.today { outline-offset: 5px; }
+.free-btn { margin-bottom: 12px; border: 1.5px dashed rgba(200, 255, 61, .4); background: transparent; color: var(--acc); }
+.badge.x { background: transparent; box-shadow: inset 0 0 0 1.5px var(--acc); color: var(--acc); }
+.sets-head.bw, .set-row.bw { grid-template-columns: 34px 1fr 56px; }
+.set-row.wurow { padding: 4px 0 8px; margin-bottom: 4px; border-bottom: 1px dashed var(--line); }
+.set-row.wurow .set-inp { height: 40px; font-size: 16px; }
+.set-row.wurow .chk { height: 40px; }
+.set-no.w { background: rgba(255, 181, 71, .14); color: var(--warm); }
+.set-row.wurow.cur .set-no { background: var(--warm); color: #1a1000; }
+.set-row.wurow.cur .chk { border-color: var(--warm); color: var(--warm); }
+.set-row.wurow.ok .chk { background: var(--warm); border-color: var(--warm); color: #1a1000; }
+.drag { width: 34px; height: 44px; display: grid; place-items: center; color: var(--mu2); touch-action: none; cursor: grab; flex: none; margin-right: -6px; }
+.drag svg { width: 20px; height: 20px; }
+.dragging { box-shadow: 0 18px 40px rgba(0, 0, 0, .6); transform: scale(1.02); opacity: .96; }
+.sort-ph { border: 2px dashed var(--s3); border-radius: 14px; margin-bottom: 8px; }
+.ex-card.dragging { background: var(--s2); }
+.timer.cardio { background: #141b24; border-color: rgba(111, 183, 255, .5); }
+.timer.cardio .ring .fg { stroke: var(--blue); }
+.timer.cardio .t-kind { color: var(--blue); }
+.timer.cardio .t-btns button.skip { background: var(--blue); color: #001226; }
+.timer.cardio .t-btns button { flex: 1; }
+.t-val.long { font-size: 19px !important; }
+.timer { transition: transform .2s, box-shadow .2s; }
+.timer.final { transform: scale(1.04); box-shadow: 0 0 0 4px rgba(200, 255, 61, .35), 0 18px 50px rgba(0, 0, 0, .6); }
+.timer.final .t-val { color: var(--acc); }
+.flash { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--acc); opacity: 0; animation: flash 1.6s ease-out; }
+@keyframes flash { 0%, 33%, 66% { opacity: .85; } 16%, 50%, 100% { opacity: 0; } }
+.confetti { position: fixed; inset: 0; z-index: 85; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: -20px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translate(var(--dx), 105vh) rotate(600deg); } }
+.cele-wm { display: flex; justify-content: center; margin-top: 4px; }
+.cele-wm svg { width: 170px; height: auto; overflow: visible; }
+.cele-wm .wm-dot { animation: hop .7s ease-in-out 3; transform-box: fill-box; transform-origin: center; }
+.small-wm svg { width: 110px; }
+.small-wm .wm-dot { animation: none; }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-14px); } }
+.rec-card { display: flex; align-items: center; gap: 12px; background: rgba(255, 181, 71, .12); border: 1px solid rgba(255, 181, 71, .4); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; color: var(--warm); }
+.rec-card > span svg { width: 28px; height: 28px; }
+.rec-card b { color: var(--tx); }
+.streak { text-align: center; font-weight: 750; margin: 12px 0 2px; }
+.sheet.top { background: #262a33; border-top: 2px solid var(--acc); box-shadow: 0 -14px 40px rgba(0, 0, 0, .65); }
+.sheet.top .inp, .sheet.top .stepper, .sheet.top .card, .sheet.top .stat { background: #313641; }
+.sheet.top .grab { background: var(--acc); opacity: .6; }
+.scrim.deep.show { background: rgba(0, 0, 0, .74); }
+.stepper.sm { height: 38px; width: auto; border: 0; background: var(--s3); }
+.stepper.sm button { width: 38px; font-size: 20px; }
+.stepper.sm span { min-width: 76px; text-align: center; font-weight: 750; font-size: 14px; }
+.cbx { width: 22px; height: 22px; accent-color: var(--acc); }
+.pp-list { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+.pp-list li { padding: 2px 0; }
+.cam-stage video, .cam-stage .ghost { object-fit: contain; }
+.cam-sliders { padding: 4px 0 0; }
+.cam-zoom[hidden] { display: none; }
+.zoom-v { min-width: 34px; text-align: right; }
+.cam-op input { accent-color: var(--acc); }
+.cam-tbtn { min-width: 78px; }
+.cam-tbtn.on { background: var(--acc); color: var(--on-acc); }
+.fig.sil .floor { stroke: var(--line); stroke-width: 2; }
+.thumb .fig.sil { padding: 3px; }
+@media (prefers-reduced-motion: reduce) { .flash { animation-duration: .01s; } .cele-wm .wm-dot { animation: none; } }
+
 </style>
 </head>
 <body>
@@ -365,7 +438,7 @@ function ik(a, b, l1, l2, s) {
   return { j, e: [a[0] + ux * dc, a[1] + uy * dc] };
 }
 
-function solvePose(p) {
+function solvePoseSide(p) {
   const r = { hip: p.hip, sh: p.sh };
   const k = p.k ?? 1, k2 = p.k2 ?? k, e = p.e ?? 1, e2 = p.e2 ?? e;
   const L1 = ik(p.hip, p.an, FIG_L.thigh, FIG_L.shin, k);
@@ -872,6 +945,177 @@ function figBBox(fig) {
   });
   // Startposition: Drückübungen beginnen mit gestreckten Armen
   ['bench', 'dbbench', 'incline'].forEach(k => { const f = FIGS[k]; if (f && !f._sw) { f.frames = [f.frames[1], f.frames[0]]; f._sw = 1; } });
+})();
+
+/* Bogen-Interpolation: Hände um die Schulter, Füße um die Hüfte */
+function lerpPose(a, b, t) {
+  const L = (x, y) => [x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t];
+  const o = {};
+  for (const key of ['hip', 'sh', 'toe', 'toe2', 'hd']) {
+    const va = a[key] ?? (key === 'toe2' ? (a.toe || null) : null), vb = b[key] ?? (key === 'toe2' ? (b.toe || null) : null);
+    if (va && vb) o[key] = L(va, vb); else if (va || vb) o[key] = va || vb;
+  }
+  const polar = (pa, pb, ra, rb, rc) => {
+    const ax = pa[0] - ra[0], ay = pa[1] - ra[1], bx = pb[0] - rb[0], by = pb[1] - rb[1];
+    const da = Math.hypot(ax, ay), db = Math.hypot(bx, by);
+    let aa = Math.atan2(ay, ax), ab = Math.atan2(by, bx), d = ab - aa;
+    while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    const an = aa + d * t, dn = da + (db - da) * t;
+    return [rc[0] + Math.cos(an) * dn, rc[1] + Math.sin(an) * dn];
+  };
+  for (const [key, alt, root] of [['ha', null, 'sh'], ['ha2', 'ha', 'sh'], ['an', null, 'hip'], ['an2', 'an', 'hip']]) {
+    const va = a[key] ?? (alt ? a[alt] : null), vb = b[key] ?? (alt ? b[alt] : null);
+    if (va && vb) o[key] = polar(va, vb, a[root], b[root], o[root]); else if (va || vb) o[key] = va || vb;
+  }
+  for (const key of ['k', 'k2', 'e', 'e2', 'fw']) { const v = a[key] ?? b[key]; if (v !== undefined) o[key] = v; }
+  return o;
+}
+
+/* ===== SpotMe v3: Füße korrigieren, Blickrichtung ===== */
+(function () {
+  const toe = (k, v) => FIGS[k] && FIGS[k].frames.forEach(f => { f.toe = v; f.toe2 = v; });
+  ['bench', 'dbbench', 'incline', 'flys', 'pullover', 'inclinecurl', 'frenchpress', 'decline'].forEach(k => toe(k, [-12, 4]));
+  toe('hyperext', [-4, 11]);
+  ['bench', 'dbbench', 'flys', 'pullover', 'frenchpress', 'decline', 'incline', 'inclinecurl', 'hyperext'].forEach(k => { if (FIGS[k]) FIGS[k].flip = 1; });
+})();
+
+/* ===== Silhouetten-Renderer mit Muskel-Hervorhebung ===== */
+const SEG_OF = { quads: 'thigh', hams: 'thigh', adduct: 'thigh', abduct: 'thigh', hipflex: 'thigh', calves: 'shin', glutes: 'glute', chest_up: 'chest', chest: 'chest', chest_low: 'chest', abs: 'abs', obl: 'abs', core: 'abs', lats: 'back', upback: 'back', traps: 'back', lowback: 'lowback', delt_f: 'delt', delt_s: 'delt', delt_r: 'delt', biceps: 'ua', triceps: 'ua', forearm: 'fa' };
+const SILC = { arm: '#b4bac4', base: '#d3d7de', far: '#6f7581', p: '#ff5a47', pf: '#b83a2e', s: '#ffa040', sf: '#b8742f' };
+function silHi(ex) {
+  const h = {}; if (!ex) return h;
+  (ex.s || []).forEach(m => { const g = SEG_OF[m]; if (g) h[g] = 's'; });
+  (ex.p || []).forEach(m => { const g = SEG_OF[m]; if (g) h[g] = 'p'; });
+  return h;
+}
+function silSeg(a, b, w1, w2, fill, stroke) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  const P = (p, w, s) => `${F(p[0] + nx * w * s)} ${F(p[1] + ny * w * s)}`;
+  return `<path d="M${P(a, w1, 1)} L${P(b, w2, 1)} A${w2} ${w2} 0 0 1 ${P(b, w2, -1)} L${P(a, w1, -1)} A${w1} ${w1} 0 0 1 ${P(a, w1, 1)} Z" fill="${fill}"/>`;
+}
+function renderFigure(fig, t, ex) {
+  let pose; const fr = fig.frames;
+  if (fig.mode === 'loop') { const n = fr.length, x = (t * n) % n, i = Math.floor(x); pose = lerpPose(fr[i], fr[(i + 1) % n], x - i); }
+  else { const e = 0.5 - 0.5 * Math.cos(t * Math.PI * 2); pose = lerpPose(fr[0], fr[1] || fr[0], e); }
+  const J = solvePose(pose), hi = silHi(ex), FR = !!fig.front;
+  const shN = J.shN || J.sh, shF = J.shF || J.sh, hipN = J.hipN || J.hip, hipF = J.hipF || J.hip;
+  const col = (g, far0) => { const far = far0 && !FR; if (FR && (g === 'ua' || g === 'fa') && !hi[g]) return SILC.arm; return hi[g] === 'p' ? (far ? SILC.pf : SILC.p) : hi[g] === 's' ? (far ? SILC.sf : SILC.s) : (far ? SILC.far : SILC.base); };
+  const props = fig.props || [];
+  const back = props.filter(p => !p.at && !p.a).map(p => drawProp(p, J)).join('');
+  const att = props.filter(p => p.at || p.a);
+  const mid = att.filter(p => !['bb', 'db', 'kb'].includes(p.t)).map(p => drawProp(p, J)).join('');
+  const front = att.filter(p => ['bb', 'db', 'kb'].includes(p.t)).map(p => drawProp(p, J)).join('');
+  // Rumpf-Geometrie
+  const tx = J.sh[0] - J.hip[0], ty = J.sh[1] - J.hip[1], tl = Math.hypot(tx, ty) || 1, ux = tx / tl, uy = ty / tl;
+  const fs = fig.flip ? -1 : 1, nx = -uy * fs, ny = ux * fs;
+  const pt = (o, d, w) => [o[0] + ux * d + nx * w, o[1] + uy * d + ny * w];
+  const S2 = p => `${F(p[0])} ${F(p[1])}`;
+  let s = `<line x1="4" y1="177" x2="196" y2="177" class="floor"/>` + back;
+  // ferne Seite
+  s += silSeg(hipF, J.kn2, 8.5, 6, col('thigh', 1)) + silSeg(J.kn2, J.an2, 6, 4.2, col('shin', 1)) + (FR ? `<ellipse cx="${F(J.an2[0] - 1)}" cy="${F(J.an2[1] + 3.5)}" rx="5.5" ry="4" fill="${SILC.base}"/>` : silSeg(J.an2, J.toe2, 3.6, 3, SILC.far));
+  if (!FR) s += silSeg(shF, J.el2, 6.5, 5, col('ua', 1)) + silSeg(J.el2, J.ha2, 5, 3.8, col('fa', 1));
+  s += mid;
+  // Rumpf
+  const T = FR ? [pt(J.hip, -4, -11), pt(J.hip, -4, 11), pt(J.hip, tl * .5, 10), pt(J.sh, 3, 15), pt(J.sh, 3, -15), pt(J.hip, tl * .5, -10)] : [pt(J.hip, -3, -10.5), pt(J.hip, -3, 10), pt(J.hip, tl * .5, 9), pt(J.sh, 3, 13), pt(J.sh, 3, -13), pt(J.hip, tl * .5, -10)];
+  s += `<path d="M${S2(T[0])} L${S2(T[1])} Q${S2(pt(J.hip, tl * .3, 12))} ${S2(T[2])} L${S2(T[3])} Q${S2(pt(J.sh, 6, 0))} ${S2(T[4])} L${S2(T[5])} Q${S2(pt(J.hip, tl * .3, -12))} ${S2(T[0])} Z" fill="${SILC.base}"/>`;
+  if (FR) {
+    const c = (x, y) => `${F(J.sh[0] + x)} ${F(J.sh[1] + y)}`;
+    if (hi.chest) s += `<path d="M${c(-13, 4)} Q${c(-14, 18)} ${c(-2, 19)} L${c(2, 19)} Q${c(14, 18)} ${c(13, 4)} Z" fill="${col('chest')}"/>`;
+    if (hi.abs) s += `<rect x="${F(J.sh[0] - 6)}" y="${F(J.sh[1] + 22)}" width="12" height="${F(Math.max(8, tl - 28))}" rx="3" fill="${col('abs')}"/>`;
+    if (hi.back) s += `<path d="M${c(-6, -10)} L${c(-15, -1)} L${c(15, -1)} L${c(6, -10)} Z" fill="${col('back')}"/>`;
+  } else {
+  if (hi.chest) s += `<path d="M${S2(pt(J.sh, -1, 11.5))} L${S2(pt(J.sh, -20, 9.5))} Q${S2(pt(J.sh, -25, 3))} ${S2(pt(J.sh, -17, 0))} L${S2(pt(J.sh, -2, 1))} Z" fill="${col('chest')}"/>`;
+  if (hi.abs) s += `<path d="M${S2(pt(J.hip, 5, 9))} L${S2(pt(J.hip, tl * .62, 9))} L${S2(pt(J.hip, tl * .62, 2))} L${S2(pt(J.hip, 5, 2))} Z" fill="${col('abs')}"/>`;
+  if (hi.back) s += `<path d="M${S2(pt(J.sh, 1, -12))} L${S2(pt(J.sh, -24, -10))} Q${S2(pt(J.sh, -28, -4))} ${S2(pt(J.sh, -20, -1))} L${S2(pt(J.sh, -2, -2))} Z" fill="${col('back')}"/>`;
+  if (hi.lowback) s += `<path d="M${S2(pt(J.hip, 4, -9.5))} L${S2(pt(J.hip, tl * .5, -9.5))} L${S2(pt(J.hip, tl * .5, -3))} L${S2(pt(J.hip, 4, -3))} Z" fill="${col('lowback')}"/>`;
+  }
+  // nahes Bein
+  s += silSeg(hipN, J.kn, FR ? 8.5 : 10.5, FR ? 6 : 7, col('thigh')) + silSeg(J.kn, J.an, 7, 4.6, col('shin')) + (FR ? `<ellipse cx="${F(J.an[0] + 1)}" cy="${F(J.an[1] + 3.5)}" rx="5.5" ry="4" fill="${SILC.base}"/>` : silSeg(J.an, J.toe, 4, 3.4, SILC.base));
+  if (hi.glute) { const g = pt(J.hip, 3, -6); s += `<circle cx="${F(g[0])}" cy="${F(g[1])}" r="9.5" fill="${col('glute')}"/>`; }
+  // Hals & Kopf
+  s += silSeg(pt(J.sh, 12, 0), J.sh, 4.5, 5.5, SILC.base);
+  s += `<ellipse cx="${F(J.head[0])}" cy="${F(J.head[1])}" rx="9" ry="10.5" fill="${SILC.base}"/>`;
+  // naher Arm
+  if (FR) s += silSeg(shF, J.el2, 6.5, 5, col('ua'), 1) + silSeg(J.el2, J.ha2, 5, 3.8, col('fa'), 1);
+  s += silSeg(shN, J.el, FR ? 6.5 : 7.5, 5.5, col('ua'), FR) + silSeg(J.el, J.ha, 5.5, 4, col('fa'), FR);
+  s += `<circle cx="${F(shN[0])}" cy="${F(shN[1])}" r="${FR ? 6.5 : 8}" fill="${col('delt')}"/>`;
+  if (FR) s += `<circle cx="${F(shF[0])}" cy="${F(shF[1])}" r="6.5" fill="${col('delt')}"/>`;
+  return s + front;
+}
+
+/* ===== v3.1: Frontansicht mit Schulter-/Hüftbreite + Korrekturen ===== */
+function solvePose(p) {
+  if (!p.fw) return solvePoseSide(p);
+  const sw = 15, hw = 6.5;
+  const shN = [p.sh[0] + sw, p.sh[1] + 2], shF = [p.sh[0] - sw, p.sh[1] + 2], hipN = [p.hip[0] + hw, p.hip[1]], hipF = [p.hip[0] - hw, p.hip[1]];
+  const r = { hip: p.hip, sh: p.sh, shN, shF, hipN, hipF };
+  const k = p.k ?? 1, k2 = p.k2 ?? k, e = p.e ?? 1, e2 = p.e2 ?? e;
+  const L1 = ik(hipN, p.an, FIG_L.thigh, FIG_L.shin, k); r.kn = L1.j; r.an = L1.e;
+  const L2 = ik(hipF, p.an2 || p.an, FIG_L.thigh, FIG_L.shin, k2); r.kn2 = L2.j; r.an2 = L2.e;
+  const A1 = ik(shN, p.ha, FIG_L.ua, FIG_L.fa, e); r.el = A1.j; r.ha = A1.e;
+  const A2 = ik(shF, p.ha2 || p.ha, FIG_L.ua, FIG_L.fa, e2); r.el2 = A2.j; r.ha2 = A2.e;
+  r.head = [p.sh[0] + (p.hd ? p.hd[0] : 0), p.sh[1] - 15 + (p.hd ? p.hd[1] : 0)];
+  const t1 = p.toe || [4, 7], t2 = p.toe2 || [-4, 7];
+  r.toe = [r.an[0] + t1[0], r.an[1] + t1[1]]; r.toe2 = [r.an2[0] + t2[0], r.an2[1] + t2[1]];
+  return r;
+}
+(function () {
+  const set = (k, fn) => { if (FIGS[k]) FIGS[k].frames.forEach((f, i) => fn(f, i)); };
+  // Frontansichten
+  ['lateral', 'st_band', 'adductor', 'abductor', 'cableabduct'].forEach(k => { if (FIGS[k]) { FIGS[k].front = 1; FIGS[k].frames.forEach(f => { f.fw = 1; }); } });
+  set('lateral', (f, i) => { f.ha = i ? [154, 54] : [114, 124]; f.ha2 = i ? [46, 54] : [86, 124]; f.e = 1; f.e2 = -1; f.an = [110, 170]; f.an2 = [90, 170]; f.k = -1; f.k2 = 1; });
+  set('st_band', (f, i) => { f.ha = i ? [154, 54] : [108, 58]; f.ha2 = i ? [46, 54] : [92, 58]; f.e = 1; f.e2 = -1; f.an = [110, 170]; f.an2 = [90, 170]; f.k = -1; f.k2 = 1; });
+  set('cableabduct', (f, i) => { f.ha = [116, 124]; f.ha2 = [72, 84]; f.e = 1; f.e2 = -1; f.an = i ? [142, 158] : [108, 170]; f.an2 = [92, 170]; f.k = -1; f.k2 = 1; });
+  // Shrugs von vorne: Schultern hoch, Kopf bleibt
+  FIGS.shrug = { front: 1, frames: [{ fw: 1, hip: [100, 98], sh: [100, 50], an: [110, 170], an2: [90, 170], k: -1, k2: 1, ha: [114, 126], ha2: [86, 126], e: 1, e2: -1, hd: [0, 0] }, { fw: 1, hip: [100, 98], sh: [100, 42], an: [110, 170], an2: [90, 170], k: -1, k2: 1, ha: [114, 118], ha2: [86, 118], e: 1, e2: -1, hd: [0, 7] }], props: [{ t: 'db', at: 'ha', ang: 0 }] };
+  // Schrägbank & Bankdrücken: Ellbogen nach unten
+  set('incline', f => { f.e = -1; });
+  // Fliegende: weiter Bogen, Ellbogen leicht gebeugt
+  set('flys', (f, i) => { f.ha = i ? [146, 122] : [121, 66]; f.e = -1; });
+  // Dips: Knie nach vorne, Füße hinten
+  set('dips', f => { f.k = -1; });
+  // Klimmzüge & Hängen: gestreckte Beine, Fußspitzen nach unten
+  ['pullup', 'hang'].forEach(k => set(k, (f, i) => { const up = k === 'pullup' && i === 1; f.sh = up ? [100, 24] : [100, 52]; f.hip = up ? [100, 72] : [100, 100]; f.an = up ? [101, 142] : [101, 170]; f.toe = [4, 8]; f.k = -1; f.ha = [102, 2]; f.e = -1; }));
+  ['pullup', 'hang'].forEach(k => { if (FIGS[k]) FIGS[k].props = [{ t: 'line', x1: 56, y1: 2, x2: 150, y2: 2, w: 5 }, { t: 'line', x1: 150, y1: 2, x2: 150, y2: 176, w: 4 }]; });
+  // Rückenstrecker: Beine gestreckt
+  set('hyperext', f => { f.an = [24, 158]; });
+  // Reverse Flys: Hanteln waagerecht
+  if (FIGS.revfly) FIGS.revfly.props = [{ t: 'db', at: 'ha', ang: 0, both: false }];
+  // Face Pulls: Ellbogen auf Schulterhöhe, Hände vor dem Gesicht
+  set('facepull', (f, i) => { if (i) { f.ha = [116, 38]; f.e = 1; } });
+})();
+(function () {
+  const set = (k, fn) => { if (FIGS[k]) FIGS[k].frames.forEach((f, i) => fn(f, i)); };
+  set('incline', (f, i) => { f.ha = i ? [95, 94] : [110, 50]; f.e = -1; });
+  set('flys', (f, i) => { f.ha = i ? [150, 140] : [121, 66]; f.e = -1; });
+  set('facepull', (f, i) => { if (i) { f.ha = [99, 44]; } f.e = -1; });
+})();
+
+(function () {
+  const FS = { fw: 1, hip: [100, 98], sh: [100, 50], an: [110, 171], an2: [90, 171], k: -1, k2: 1 };
+  const P = o => Object.assign({}, FS, o);
+  FIGS.uprightrow = { front: 1, frames: [P({ ha: [106, 124], ha2: [94, 124], e: 1, e2: -1 }), P({ ha: [106, 64], ha2: [94, 64], e: -1, e2: 1 })], props: [{ t: 'seg', a: 'ha', b: 'ha2', w: 4 }] };
+  FIGS.crossover = { front: 1, frames: [P({ ha: [150, 34], ha2: [50, 34], e: -1, e2: 1 }), P({ ha: [104, 112], ha2: [96, 112], e: 1, e2: -1 })], props: [{ t: 'line', x1: 182, y1: 4, x2: 182, y2: 176 }, { t: 'line', x1: 18, y1: 4, x2: 18, y2: 176 }, { t: 'cable', from: [178, 12], at: 'ha' }, { t: 'cable', from: [22, 12], at: 'ha2' }] };
+  ['shrug', 'lateral', 'st_band'].forEach(k => FIGS[k] && FIGS[k].frames.forEach(f => { f.an = [110, 171]; f.an2 = [90, 171]; }));
+})();
+
+(function () {
+  const out = (k, fn) => FIGS[k] && FIGS[k].frames.forEach(fn);
+  out('shrug', (f, i) => { f.ha = i ? [121, 118] : [121, 126]; f.ha2 = i ? [79, 118] : [79, 126]; f.e = -1; f.e2 = 1; });
+  out('uprightrow', (f, i) => { if (i) { f.ha = [105, 66]; f.ha2 = [95, 66]; f.e = 1; f.e2 = -1; } else { f.ha = [108, 126]; f.ha2 = [92, 126]; f.e = -1; f.e2 = 1; } });
+  out('lateral', (f, i) => { if (!i) { f.ha = [121, 124]; f.ha2 = [79, 124]; } });
+})();
+
+(function () {
+  const out = (k, fn) => FIGS[k] && FIGS[k].frames.forEach(fn);
+  out('shrug', (f, i) => { f.ha = i ? [126, 118] : [126, 126]; f.ha2 = i ? [74, 118] : [74, 126]; });
+  out('lateral', (f, i) => { if (!i) { f.ha = [126, 124]; f.ha2 = [74, 124]; } });
+})();
+(function () {
+  const out = (k, fn) => FIGS[k] && FIGS[k].frames.forEach(fn);
+  out('lateral', (f, i) => { if (i) { f.ha = [164, 58]; f.ha2 = [36, 58]; } });
+  out('st_band', (f, i) => { if (i) { f.ha = [166, 56]; f.ha2 = [34, 56]; } });
+  out('crossover', (f, i) => { if (!i) { f.ha = [158, 26]; f.ha2 = [42, 26]; } });
 })();
 
 /* ===== Standard-Trainingsplan (3× Ganzkörper) ===== */
@@ -1418,7 +1662,7 @@ function caliPlan() {
 
 /* ===== SpotMe – App ===== */
 'use strict';
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '3.2.0';
 
 /* ---------- Hilfen ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1509,8 +1753,8 @@ const DB = (() => {
 })();
 
 /* ---------- Zustand ---------- */
-const DEF_SETTINGS = { sound: true, vibrate: true, wake: true, notify: false, goal: null, lastBackup: null };
-const S = { plans: [], planId: null, cat: 'gym', catCoarse: null, catMuscle: null, catEquip: null, settings: null, active: null, sessions: [], weights: [], photos: [], custom: [], tab: 'train', catQuery: '', bodyTab: 'weight', histTab: 'sessions' };
+const DEF_SETTINGS = { sound: true, vibrate: true, wake: true, notify: false, flash: true, wuOn: true, wuPct: 50, wuReps: 10, wuRest: 45, camTimer: 0, goal: null, lastBackup: null };
+const S = { extras: { id: '_x', name: 'Einzeleinheiten', days: [] }, plans: [], planId: null, cat: 'gym', catCoarse: null, catMuscle: null, catEquip: null, settings: null, active: null, sessions: [], weights: [], photos: [], custom: [], tab: 'train', catQuery: '', bodyTab: 'weight', histTab: 'sessions' };
 
 Object.defineProperty(S, 'plan', { get: () => S.plans.find(p => p.id === S.planId) || S.plans[0] });
 const savePlan = () => DB.set('plans', S.plans);
@@ -1595,7 +1839,7 @@ function confirmSheet(title, text, okLabel = 'OK', danger = false) {
 const sheets = []; let ignorePop = 0; let viewer = null;
 function openSheet({ title, body, foot, full, onClose, render, footRender }) {
   const scrim = document.createElement('div'); scrim.className = 'scrim';
-  const sh = document.createElement('div'); sh.className = 'sheet' + (full ? ' full' : '');
+  const sh = document.createElement('div'); sh.className = 'sheet' + (full ? ' full' : '') + (sheets.length ? ' top' : ''); if (sheets.length) scrim.classList.add('deep');
   sh.innerHTML = `<div class="grab"></div><div class="sh-head"><h3>${title}</h3><button class="icon-btn" data-act="close-sheet" aria-label="Schließen">${IC.x}</button></div><div class="sh-body">${render ? render() : body}</div>${(foot || footRender) ? `<div class="sh-foot">${footRender ? footRender() : foot}</div>` : ''}`;
   document.body.append(scrim, sh);
   requestAnimationFrame(() => { scrim.classList.add('show'); sh.classList.add('show'); });
@@ -1899,7 +2143,7 @@ function viewHistory() {
       const m = new Date(s.start).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
       if (m !== month) { body += `<div class="label">${m}</div>`; month = m; }
       const sets = s.entries.reduce((n, e) => n + e.sets.filter(z => z.done).length, 0);
-      body += `<div class="card tap hist-item" data-act="hist-open" data-id="${s.id}"><div class="hist-date"><b>${new Date(s.start).getDate()}</b><span>${new Date(s.start).toLocaleDateString('de-DE', { weekday: 'short' })}</span></div><div class="grow"><b>${esc(s.dayName)}</b> ${s.prs && s.prs.length ? `<span class="pr">· ${s.prs.length} PR</span>` : ''}<div class="muted small num">${durTxt(s.end - s.start)} · ${sets} Sätze · ${fmt(sessionVolume(s) / 1000, 2)} t</div></div><span class="muted" style="width:20px">${IC.right}</span></div>`;
+      body += `<div class="card tap hist-item" data-act="hist-open" data-id="${s.id}"><div class="hist-date"><b>${new Date(s.start).getDate()}</b><span>${new Date(s.start).toLocaleDateString('de-DE', { weekday: 'short' })}</span></div><div class="grow"><b>${esc(s.dayName)}</b> ${s.planId === '_x' ? '<span class="badge x">Extra</span>' : ''} ${s.prs && s.prs.length ? `<span class="pr">· ${s.prs.length} PR</span>` : ''}<div class="muted small num">${durTxt(s.end - s.start)} · ${sets} Sätze · ${fmt(sessionVolume(s) / 1000, 2)} t</div></div><span class="muted" style="width:20px">${IC.right}</span></div>`;
     });
   } else {
     const map = {};
@@ -2022,11 +2266,11 @@ async function exportData() {
   toast('Backup wird erstellt …', 1500);
   const photos = [];
   for (const p of S.photos) photos.push({ id: p.id, week: p.week, kind: p.kind, date: p.date, data: await blobToB64(p.blob) });
-  const data = { app: 'spotme', version: 2, exportedAt: new Date().toISOString(), plans: S.plans, planId: S.planId, settings: S.settings, custom: S.custom, sessions: S.sessions, weights: S.weights, photos };
+  const data = { app: 'spotme', version: 3, extras: S.extras, exportedAt: new Date().toISOString(), plans: S.plans, planId: S.planId, settings: S.settings, custom: S.custom, sessions: S.sessions, weights: S.weights, photos };
   const file = new File([JSON.stringify(data)], `spotme-backup-${todayISO()}.json`, { type: 'application/json' });
   S.settings.lastBackup = Date.now(); saveSettings();
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: 'SpotMe Backup' }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.share({ files: [file], title: 'SPOT.ME Backup' }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
   toast('Backup gespeichert (Downloads)');
@@ -2041,7 +2285,7 @@ async function importData(file) {
     for (const s of data.sessions || []) await DB.put('sessions', s);
     for (const w of data.weights || []) await DB.put('weights', w);
     for (const p of data.photos || []) await DB.put('photos', { id: p.id, week: p.week, kind: p.kind, date: p.date, blob: await b64ToBlob(p.data) });
-    await DB.set('plans', data.plans || [{ id: 'p1', name: 'Ganzkörper 3 Tage', days: data.plan.days }, caliPlan()]); await DB.set('planId', data.planId || 'p1'); await DB.set('settings', Object.assign({}, DEF_SETTINGS, data.settings)); await DB.set('custom', data.custom || []); await DB.set('active', null);
+    await DB.set('plans', data.plans || [{ id: 'p1', name: 'Ganzkörper 3 Tage', days: data.plan.days }, caliPlan()]); await DB.set('planId', data.planId || 'p1'); await DB.set('settings', Object.assign({}, DEF_SETTINGS, data.settings)); await DB.set('custom', data.custom || []); await DB.set('extras', data.extras || null); await DB.set('active', null);
     toast('Backup eingespielt'); setTimeout(() => location.reload(), 700);
   } catch (e) { toast('Diese Datei ist kein gültiges Backup.'); }
 }
@@ -2152,7 +2396,7 @@ const ACT = {
   'export': () => exportData(),
   'import': () => { $('#import-input').value = ''; $('#import-input').click(); },
   'reset-plan': async () => { const ok = await confirmSheet('Plan zurücksetzen?', `„${esc(S.plan.name)}“ wird auf die Vorlage zurückgesetzt. Dein Verlauf bleibt erhalten.`, 'Zurücksetzen', true); if (!ok) return; if (S.planId === 'cali') S.plan.days = caliPlan().days; else if (S.planId === 'p1') S.plan.days = defaultPlan().days; else { toast('Für eigene Pläne gibt es keine Vorlage.'); return; } if (!S.plans.some(p => p.id === 'cali')) S.plans.push(caliPlan()); savePlan(); renderMain(); toast('Plan zurückgesetzt'); },
-  'wipe': async () => { const ok = await confirmSheet('Alle Daten löschen?', 'Trainings, Gewicht, Fotos und Plan werden endgültig von diesem Gerät gelöscht. Tipp: Vorher ein Backup exportieren.', 'Alles löschen', true); if (!ok) return; for (const s of ['sessions', 'weights', 'photos']) await DB.clear(s); for (const k of ['plan', 'plans', 'planId', 'settings', 'custom', 'active']) await DB.set(k, null); location.reload(); },
+  'wipe': async () => { const ok = await confirmSheet('Alle Daten löschen?', 'Trainings, Gewicht, Fotos und Plan werden endgültig von diesem Gerät gelöscht. Tipp: Vorher ein Backup exportieren.', 'Alles löschen', true); if (!ok) return; for (const s of ['sessions', 'weights', 'photos']) await DB.clear(s); for (const k of ['plan', 'plans', 'planId', 'settings', 'custom', 'active', 'extras']) await DB.set(k, null); location.reload(); },
 };
 document.addEventListener('click', e => {
   const st = e.target.closest('[data-step]');
@@ -2163,15 +2407,15 @@ document.addEventListener('click', e => {
 document.addEventListener('focusin', e => { if (e.target.classList.contains('set-inp')) { e.target.dataset.old = e.target.value; setTimeout(() => e.target.select(), 30); } });
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.classList.contains('set-inp') && S.active) { S.active.entries[+t.dataset.ei].sets[+t.dataset.si][t.dataset.f] = t.value.trim(); saveActive(); return; }
+  if (t.classList.contains('set-inp') && !t.classList.contains('wu-inp') && S.active) { S.active.entries[+t.dataset.ei].sets[+t.dataset.si][t.dataset.f] = t.value.trim(); saveActive(); return; }
   if (t.dataset.search) { S.catQuery = t.value; const g = $('#grid-' + t.dataset.search); if (g) g.innerHTML = gridHTML(t.dataset.search); return; }
   if (t.dataset.memo != null && S.active) { S.active.entries[+t.dataset.memo].memo = t.value; saveActive(); return; }
   if (t.classList.contains('ghost-op')) { const g = viewer && viewer.querySelector('.ghost'); if (g) g.style.opacity = t.value / 100; return; }
-  if (t.dataset.dayname) { const d = S.plan.days.find(x => x.id === t.dataset.dayname); d.name = t.value.trim() || d.id; savePlan(); renderMain(); }
+  if (t.dataset.dayname) { const d = getDayObj(t.dataset.pl || S.planId, t.dataset.dayname); if (d) { d.name = t.value.trim() || d.id; savePl(t.dataset.pl || S.planId); renderMain(); } }
 });
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.classList.contains('set-inp') && S.active) {
+  if (t.classList.contains('set-inp') && !t.classList.contains('wu-inp') && S.active) {
     // Gewicht/Wdh. auf folgende, noch offene Sätze mit gleichem alten Wert übertragen
     const ei = +t.dataset.ei, si = +t.dataset.si, f = t.dataset.f, old = t.dataset.old, nv = t.value.trim();
     const sets = S.active.entries[ei].sets;
@@ -2202,6 +2446,8 @@ setInterval(() => { const el = $('#elapsed'); if (el && S.active) el.textContent
     S.sessions = await DB.all('sessions');
     S.weights = await DB.all('weights');
     S.photos = await DB.all('photos');
+    S.extras = (await DB.get('extras')) || { id: '_x', name: 'Einzeleinheiten', days: [] };
+    migrateV3();
     await DB.set('plans', S.plans); await DB.set('planId', S.planId);
   } catch (e) {
     if (!S.plans.length) { S.plans = [{ id: 'p1', name: 'Ganzkörper 3 Tage', days: defaultPlan().days }, caliPlan()]; S.planId = 'p1'; } S.settings = S.settings || Object.assign({}, DEF_SETTINGS);
@@ -2300,7 +2546,7 @@ function openBase(bid, vid) {
   const render = () => {
     const ex = getEx(sel), { pts, hist } = exHistory(sel);
     const type = ex.type || 'reps', useW = hist.some(h => h.useW);
-    return `${ex.fig && FIGS[ex.fig] ? `<div class="figbox" style="margin-bottom:12px">${figSVG(ex.fig, 0, false, true)}</div>` : ''}
+    return `${ex.fig && FIGS[ex.fig] ? `<div class="figbox" style="margin-bottom:12px">${figSVG(ex.fig, 0, false, true, sel)}</div>` : ''}
       ${b.variants.length > 1 ? `<div class="label" style="margin-top:4px">${b.prog ? 'Stufe wählen (leicht → schwer)' : 'Variante wählen'}</div><div class="vars">${b.variants.map((v, i) => `<button class="${v.id === sel ? 'on' : ''}" data-var="${esc(v.id)}">${b.prog ? `<i>${i + 1}</i>` : ''}${esc(v.name)}</button>`).join('')}</div>` : ''}
       <div class="mcs">${muscleChips(ex)}</div>
       ${ex.p.length && !ex.p.includes('cardio') ? `<div class="map-detail">${bodyMap(exFill(ex))}<div class="legend"><span><i style="background:#ff4d3d"></i>Hauptmuskel</span><span><i style="background:#ffa040"></i>Hilfsmuskel</span></div></div>` : ''}
@@ -2537,6 +2783,655 @@ function openCompare() {
   rec.sh.addEventListener('pointermove', e => { if (drag) move(e); });
   rec.sh.addEventListener('pointerup', () => { drag = false; });
 }
+
+/* ===== SPOT.ME v3 ===== */
+const XP = '_x';
+const WORDMARK = `<svg class="wm" viewBox="0 0 120 30" aria-label="SPOT.ME"><text x="0" y="24" font-size="25" font-weight="850" fill="#f3f4f6" textLength="62" lengthAdjust="spacingAndGlyphs" font-family="system-ui,Roboto,sans-serif">SPOT</text><circle class="wm-dot" cx="69.5" cy="21" r="3.6" fill="#c8ff3d"/><rect x="77" y="2" width="42" height="27" rx="7" fill="#c8ff3d"/><text x="98" y="23.5" text-anchor="middle" font-size="21" font-weight="850" fill="#101400" textLength="30" lengthAdjust="spacingAndGlyphs" font-family="system-ui,Roboto,sans-serif">ME</text></svg>`;
+
+/* ---------- Nur-Wiederholungen-Übungen ---------- */
+['deadbug', 'crunch', 'legraise', 'bicycle', 'superman', 'burpee', 'pushup_knee', 'pushup', 'pushup_diamond', 'pushup_archer', 'pushup_pike', 'air_squat', 'jump_squat', 'pistol_box', 'pistol', 'pull_aus', 'abwheel', 'bridge', 'bridge_single', 'cali_knee_raise', 'hspu', 'legraise_hang', 'legraise_captain', 'st_catcow', 'st_openbook', 'st_wgs', 'st_9090', 'st_band', 'nordic', 'hipthrust_single'].forEach(id => { if (VARIANTS[id]) VARIANTS[id].type = 'bw'; });
+function migrateV3() {
+  if (S.settings.v3) return;
+  [...S.plans, S.extras].forEach(p => p.days.forEach(d => d.items.forEach(it => { if ((it.type === 'reps' || !it.type) && getEx(it.exId).type === 'bw') it.type = 'bw'; })));
+  S.settings.v3 = 1; saveSettings(); savePlan(); DB.set('extras', S.extras);
+}
+
+/* ---------- Pläne & Einzeleinheiten ---------- */
+const planObj = pl => pl === XP ? S.extras : S.plan;
+const getDayObj = (pl, id) => (planObj(pl).days || []).find(d => d.id === id);
+const savePl = pl => pl === XP ? DB.set('extras', S.extras) : savePlan();
+
+/* ---------- Figuren mit Muskel-Hervorhebung ---------- */
+function figSVG(key, t = 0.5, crop = false, anim = false, exId = null) {
+  const f = FIGS[key]; if (!f) return '';
+  const vb = crop ? figBBox(f).join(' ') : '0 0 200 180';
+  return `<svg class="fig sil" viewBox="${vb}"${anim ? ` data-anim="${key}"` : ''}${exId ? ` data-ex="${esc(exId)}"` : ''}>${renderFigure(f, t, exId ? getEx(exId) : null)}</svg>`;
+}
+function thumb(ex) {
+  if (ex.fig && FIGS[ex.fig]) return `<div class="thumb">${figSVG(ex.fig, 0, true, false, ex.id)}</div>`;
+  return `<div class="thumb custom">${IC.dumbbell}</div>`;
+}
+function tileHTML(b, mode) {
+  const fig = b.fig || b.variants[0].fig;
+  const prim = [...new Set(b.variants.flatMap(v => v.p))].filter(m => m !== 'cardio').slice(0, 2);
+  return `<button class="tile" data-act="${mode === 'pick' ? 'pick-base' : 'open-base'}" data-b="${esc(b.id)}"><div class="tile-fig">${fig && FIGS[fig] ? figSVG(fig, 0, true, false, b.variants[0].id) : IC.dumbbell}${b.variants.length > 1 ? `<span class="vc">${b.variants.length}</span>` : ''}</div><div class="tile-name">${esc(b.name)}</div><div class="tile-m">${prim.map(m => `<span>${MUSCLES[m]}</span>`).join('') || (b.cat === 'cardio' ? '<span>Ausdauer</span>' : '')}</div></button>`;
+}
+function startAnim() {
+  if (animOn) return; animOn = true;
+  const loop = ts => {
+    const els = $$('[data-anim]');
+    if (!els.length) { animOn = false; return; }
+    els.forEach(el => {
+      const f = FIGS[el.dataset.anim]; if (!f) return;
+      if (el._ex === undefined) el._ex = el.dataset.ex ? getEx(el.dataset.ex) : null;
+      const P = f.mode === 'loop' ? 1700 : (['treadmill', 'crosstrainer', 'stairmaster', 'farmer', 'jumprope'].includes(el.dataset.anim) ? 1300 : 2800);
+      el.innerHTML = renderFigure(f, (ts % P) / P, el._ex);
+    });
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+/* ---------- Übersichtszeile ---------- */
+const withUnit = (t, u) => { t = String(t || '').trim(); return /[a-zA-ZäöüÄÖÜ]/.test(t) ? t : `${t} ${u}`; };
+function itemLine(it) {
+  const t = typeOf(it), pause = it.rest ? ` · ${it.rest} s Pause` : '';
+  if (t === 'cardio') return withUnit(it.target, 'Min.');
+  if (t === 'time') return `${it.sets} × ${withUnit(it.target, 'Sek.')}${pause}`;
+  if (t === 'bw') return `${it.sets} × ${withUnit(it.target, 'Wdh.')}${pause}`;
+  const l = lastSetsFor(it.exId); let kg = '– kg';
+  if (l && l.length) { const w = Math.max(...l.map(s => num(s.w))), h = progHint(it, t, l, getEx(it.exId)); kg = h && h.kind === 'kg' ? `${fmt(h.w, 2)} kg ↑` : w > 0 ? `${fmt(w, 2)} kg` : '– kg'; }
+  return `${it.sets} × ${withUnit(it.target, 'Wdh.')} × ${kg}${pause}`;
+}
+
+/* ---------- Training-Übersicht ---------- */
+function weekCount(ws, inclExtra = true) { return S.sessions.filter(s => s.start >= ws && s.start < ws + 7 * 864e5 && (inclExtra || s.planId !== XP)).length; }
+function streakInfo() {
+  const need = Math.max(1, S.plan.days.length), wk = startOfWeek(), cnt = weekCount(wk);
+  let n = 0, w = wk - 7 * 864e5; while (weekCount(w) >= need) { n++; w -= 7 * 864e5; }
+  const thisDone = cnt >= need; return { need, cnt, thisDone, streak: n + (thisDone ? 1 : 0) };
+}
+function viewTrain() {
+  if (S.active) return viewLive();
+  const days = S.plan.days, nid = nextDayId(), nd = days.find(d => d.id === nid);
+  const wk = startOfWeek(), series = S.sessions.filter(s => s.start >= wk && s.planId !== XP).length, extra = S.sessions.filter(s => s.start >= wk && s.planId === XP).length;
+  const lastOf = id => { const l = S.sessions.filter(s => s.dayId === id && (s.planId || 'p1') === S.planId).sort((a, b) => b.start - a.start)[0]; if (!l) return 'noch nie'; const d = Math.floor((startOfDay() - startOfDay(l.start)) / 864e5); return d === 0 ? 'heute' : d === 1 ? 'gestern' : `vor ${d} Tagen`; };
+  const dots = Array.from({ length: 7 }, (_, i) => {
+    const d0 = wk + i * 864e5, inD = s => s.start >= d0 && s.start < d0 + 864e5;
+    const hs = S.sessions.some(s => inD(s) && s.planId !== XP), hx = S.sessions.some(s => inD(s) && s.planId === XP), today = startOfDay() === d0;
+    return `<div style="flex:1;text-align:center"><div class="tiny muted" style="font-weight:700">${'MDMDFSS'[i]}</div><div class="wdot ${hs ? 's' : ''} ${hx ? 'x' : ''} ${today ? 'today' : ''}">${hs ? IC.check.replace('stroke-width="2"', 'stroke-width="3.2" style="width:14px;height:14px"') : ''}</div></div>`;
+  }).join('');
+  const dayCard = (d, pl) => `<div class="day-card"><div class="row"><div class="day-letter ${pl !== XP && d.id === nid ? 'acc' : ''}">${pl === XP ? IC.flag.replace('<svg', '<svg style="width:20px;height:20px"') : esc(d.id)}</div><div class="grow"><b style="font-size:17px">${esc(d.name)}</b><div class="muted small">${d.items.length} Übungen${pl === XP ? '' : ` · zuletzt ${lastOf(d.id)}`}</div></div></div>
+      <ul class="ex-list">${d.items.map(it => `<li><b>${esc(itemName(it))}</b><span class="il num">${itemLine(it)}</span></li>`).join('')}</ul>
+      <div class="row"><button class="btn sm grow" data-act="edit-day" data-day="${d.id}" data-pl="${pl}">${IC.edit} Bearbeiten</button><button class="btn sm pri grow" data-act="${pl === XP ? 'tpl-start' : 'start-day'}" data-day="${d.id}" data-id="${d.id}">${IC.play} Starten</button></div></div>`;
+  return header('Training', `${WORDMARK}<span class="sub-date">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</span>`) + `<main>
+    <button class="plan-switch" data-act="plans"><span class="tiny muted">Aktiver Plan</span><b>${esc(S.plan.name)}</b><span class="muted">${IC.down}</span></button>
+    ${nd ? `<div class="hero"><div class="eyebrow">Als Nächstes</div><h2>${esc(nd.name)}</h2><div class="muted small">${nd.items.length} Übungen · ca. ${estMinutes(nd)} Min.</div>
+      <button class="btn pri block" style="margin-top:16px;height:54px;font-size:16.5px" data-act="start-day" data-day="${nd.id}">${IC.play} Training starten</button></div>` : ''}
+    <div class="card"><div class="row" style="margin-bottom:10px"><b class="grow">Diese Woche</b><span class="badge ${series >= days.length ? 'acc' : ''}">${series} / ${days.length} Serie${extra ? ` · +${extra} Extra` : ''}</span></div><div class="row" style="gap:0">${dots}</div></div>
+    <div class="label">Trainingstage</div>
+    ${days.map(d => dayCard(d, S.planId)).join('')}
+    <button class="btn block" data-act="day-add">${IC.plus} Trainingstag hinzufügen</button>
+    <div class="label">Einzeleinheiten <span style="text-transform:none;letter-spacing:0;font-weight:600">· zählen nicht zur Serie</span></div>
+    <button class="btn block free-btn" data-act="free-start">${IC.play} Freies Training starten</button>
+    ${S.extras.days.map(d => dayCard(d, XP)).join('')}
+  </main>`;
+}
+
+/* ---------- Live-Training ---------- */
+function wuEnabled(it, type, ex) { if (type === 'cardio' || ex.cat === 'stretch' || ex.cat === 'cardio') return false; if (it.wu === false) return false; return S.settings.wuOn !== false; }
+function makeEntry(it) {
+  const type = typeOf(it), le = lastEntryFor(it.exId), last = le ? le.sets.filter(z => z.done) : null, ex = getEx(it.exId);
+  const n = type === 'cardio' ? 1 : Math.max(1, it.sets | 0), defR = parseLow(it.target);
+  const sets = Array.from({ length: n }, (_, i) => { const l = last ? (last[i] || last[last.length - 1]) : null; return { w: type === 'reps' && l && l.w ? String(l.w).replace('.', ',') : '', r: l && l.r ? String(l.r) : defR, done: false }; });
+  const half = Math.max(type === 'time' ? 5 : 3, Math.round(num(defR) / 2));
+  const wu = wuEnabled(it, type, ex) ? { w: '', r: type === 'reps' ? String(S.settings.wuReps || 10) : String(half), done: false, auto: true } : null;
+  return { uid: it.uid || uid(), exId: it.exId, name: itemName(it), type, target: it.target, rest: it.rest | 0, note: it.note || '', sets, last: last ? last.map(s => ({ w: s.w, r: s.r })) : null, hint: progHint(it, type, last, ex), memoLast: le && le.memo ? le.memo : '', memo: '', wu };
+}
+const r25 = x => Math.max(2.5, Math.round(x / 2.5) * 2.5);
+const wuW = e => e.wu.auto ? (num(e.sets[0].w) > 0 ? String(r25(num(e.sets[0].w) * (S.settings.wuPct || 50) / 100)).replace('.', ',') : '') : e.wu.w;
+function viewLive() {
+  const a = S.active, { done, total } = countSets(a), cur = findCurrent(a);
+  return header(esc(a.dayName), `${a.extra ? 'Einzeleinheit' : 'Training läuft'} · <span id="elapsed" class="num">${mmss(Math.floor((Date.now() - a.start) / 1000))}</span>`) + `<main>
+    <div class="live-head"><div class="row"><span class="muted small grow"><b style="color:var(--tx)">${done}</b> von ${total} Sätzen</span><button class="btn sm" data-act="finish">${IC.flag} Beenden</button></div><div class="progress"><i style="width:${total ? done / total * 100 : 0}%"></i></div></div>
+    <div data-sort="live">${a.entries.map((e, ei) => entryCard(e, ei, cur)).join('')}</div>
+    ${a.entries.length ? '' : `<div class="empty">${IC.dumbbell}<b>Leeres Training</b><br>Füge Übungen aus dem Katalog hinzu und leg los.</div>`}
+    <button class="btn block" data-act="live-add" style="margin-top:4px">${IC.plus} Übung hinzufügen</button>
+    ${a.entries.length ? `<button class="btn pri block" data-act="finish" style="margin-top:10px">${IC.check} Training abschließen</button>` : ''}
+  </main>`;
+}
+const DRAG = `<span class="drag" data-drag aria-label="Verschieben"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>`;
+function entryCard(e, ei, cur) {
+  const ex = getEx(e.exId), isCur = cur && cur.ei === ei, allDone = e.sets.every(s => s.done), T = e.type;
+  const wuCur = !!(e.wu && isCur && cur.si === 0 && !e.wu.done);
+  const lastTxt = e.last && e.last.length ? e.last.map(s => T === 'reps' ? `${fmtW(s.w)}×${fmt(s.r, 0)}` : `${fmt(s.r, 0)} ${unitOf(T)}`).join(' · ') : '';
+  const head = T === 'cardio' ? `<div class="sets-head time"><span></span><span>Minuten</span><span></span><span></span></div>` : T === 'time' ? `<div class="sets-head time"><span>Satz</span><span>Sekunden</span><span></span><span></span></div>` : T === 'bw' ? `<div class="sets-head bw"><span>Satz</span><span>Wdh.</span><span></span></div>` : `<div class="sets-head"><span>Satz</span><span>kg</span><span>Wdh.</span><span></span></div>`;
+  let wuRow = '';
+  if (e.wu) {
+    const c = `set-row wurow ${T === 'reps' ? '' : 'bw'} ${e.wu.done ? 'ok' : ''} ${wuCur ? 'cur' : ''}`;
+    const chk = `<button class="chk" data-act="wu-check" data-ei="${ei}" aria-label="Aufwärmsatz abhaken">${IC.check}</button>`;
+    wuRow = T === 'reps' ? `<div class="${c}"><div class="set-no w">W</div><input class="set-inp wu-inp" inputmode="decimal" data-ei="${ei}" data-wf="w" value="${esc(wuW(e))}" placeholder="kg"><input class="set-inp wu-inp" inputmode="numeric" data-ei="${ei}" data-wf="r" value="${esc(e.wu.r)}" placeholder="Wdh.">${chk}</div>`
+      : `<div class="${c}"><div class="set-no w">W</div><input class="set-inp wu-inp" inputmode="numeric" data-ei="${ei}" data-wf="r" value="${esc(e.wu.r)}" placeholder="${T === 'time' ? 'Sek.' : 'Wdh.'}">${chk}</div>`;
+  }
+  const rows = e.sets.map((s, si) => {
+    const c = cur && cur.ei === ei && cur.si === si && !wuCur;
+    const st = `set-row ${T === 'cardio' || T === 'time' ? 'time' : T === 'bw' ? 'bw' : ''} ${s.done ? 'ok' : ''} ${c ? 'cur' : ''}`;
+    const chk = `<button class="chk" data-act="check" data-ei="${ei}" data-si="${si}" aria-label="Satz abhaken">${IC.check}</button>`;
+    const play = `<button class="play" data-act="play" data-ei="${ei}" data-si="${si}" aria-label="Timer starten">${IC.play}</button>`;
+    if (T === 'cardio') return `<div class="${st}"><div class="set-no">${IC.check.replace('<svg', '<svg style="width:14px;height:14px"')}</div><input class="set-inp" inputmode="decimal" data-ei="${ei}" data-si="${si}" data-f="r" value="${esc(s.r)}" placeholder="Min.">${play}${chk}</div>`;
+    if (T === 'time') return `<div class="${st}"><div class="set-no">${si + 1}</div><input class="set-inp" inputmode="numeric" data-ei="${ei}" data-si="${si}" data-f="r" value="${esc(s.r)}" placeholder="Sek.">${play}${chk}</div>`;
+    if (T === 'bw') return `<div class="${st}"><div class="set-no">${si + 1}</div><input class="set-inp" inputmode="numeric" data-ei="${ei}" data-si="${si}" data-f="r" value="${esc(s.r)}" placeholder="Wdh.">${chk}</div>`;
+    return `<div class="${st}"><div class="set-no">${si + 1}</div><input class="set-inp" inputmode="decimal" data-ei="${ei}" data-si="${si}" data-f="w" value="${esc(s.w)}" placeholder="kg"><input class="set-inp" inputmode="numeric" data-ei="${ei}" data-si="${si}" data-f="r" value="${esc(s.r)}" placeholder="Wdh.">${chk}</div>`;
+  }).join('');
+  const meta = T === 'cardio' ? withUnit(e.target, 'Min.') : `${e.sets.length} × ${withUnit(e.target, T === 'time' ? 'Sek.' : 'Wdh.')}${e.rest ? ` · ${e.rest} s Pause` : ''}`;
+  return `<div class="ex-card ${isCur ? 'current' : ''} ${allDone ? 'done' : ''}" id="ex-${ei}" data-sid="${ei}">
+    <div class="row"><div class="row grow" data-act="ex-info" data-ex="${esc(e.exId)}" style="cursor:pointer;min-width:0">${thumb(ex)}<div class="grow"><div class="ex-title">${esc(e.name)}</div><div class="ex-meta num">${meta}</div></div></div>${DRAG}</div>
+    ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
+    ${lastTxt ? `<div class="last">Letztes Mal: <b class="num">${lastTxt}</b></div>` : ''}
+    ${e.memoLast ? `<div class="last">📝 Notiz vom letzten Mal: <i>${esc(e.memoLast)}</i></div>` : ''}
+    ${e.hint && !allDone ? (e.hint.applied ? `<div class="hint done">${IC.check}<span>Steigerung übernommen – viel Erfolg!</span></div>` : `<div class="hint">${IC.up}<div class="grow"><b>Steigern?</b> ${e.hint.txt}</div><button class="btn sm pri" data-act="hint-apply" data-ei="${ei}">${e.hint.btn}</button></div>`) : ''}
+    ${head}${wuRow}${rows}
+    ${e.showMemo || e.memo ? `<textarea class="inp memo" data-memo="${ei}" placeholder="Notiz, z. B. Sitzhöhe 4, linke Schulter zwickt …">${esc(e.memo || '')}</textarea>` : ''}
+    <div class="card-actions">${T !== 'cardio' ? `<button data-act="add-set" data-ei="${ei}">+ Satz</button>${e.sets.length > 1 ? `<button data-act="rm-set" data-ei="${ei}">− Satz</button>` : ''}` : ''}${!(e.showMemo || e.memo) ? `<button data-act="memo" data-ei="${ei}">📝 Notiz</button>` : ''}</div>
+  </div>`;
+}
+function toggleSet(ei, si) {
+  const a = S.active; if (!a) return;
+  const e = a.entries[ei], s = e.sets[si];
+  unlockAudio();
+  if (s.done) { s.done = false; s.t = null; if (a.rest && a.rest.ei === ei && a.rest.si === si) stopTimer(); saveActive(true); renderMain(); return; }
+  if ((e.type === 'reps' || e.type === 'bw') && !String(s.r).trim()) { toast('Bitte Wiederholungen eintragen.'); return; }
+  if (a.rest && a.rest.kind !== 'rest' && a.rest.ei === ei && a.rest.si === si) { a.rest = null; clearInterval(tickH); tickH = null; removeTimer(); }
+  s.done = true; s.t = Date.now(); vib(25);
+  if (e.wu && !e.wu.done && si === 0) e.wu.skipped = true;
+  const next = findCurrent(a);
+  if (!next) { stopTimer(); saveActive(true); renderMain(); setTimeout(() => openFinish(true), 450); return; }
+  if (e.rest > 0 && e.type !== 'cardio') startTimer('rest', e.rest, { ei, si }); else stopTimer();
+  saveActive(true); renderMain(); setTimeout(scrollToCurrent, 120);
+}
+function wuCheck(ei) {
+  const a = S.active, e = a.entries[ei]; if (!e || !e.wu) return;
+  unlockAudio();
+  if (e.wu.done) { e.wu.done = false; if (a.rest && a.rest.ei === ei && a.rest.si === -1) stopTimer(); saveActive(true); renderMain(); return; }
+  if (e.type === 'reps') { e.wu.w = wuW(e); e.wu.auto = false; }
+  e.wu.done = true; vib(25);
+  const ps = S.settings.wuRest ?? 45;
+  if (ps > 0) startTimer('rest', ps, { ei, si: -1 }); else stopTimer();
+  saveActive(true); renderMain(); setTimeout(scrollToCurrent, 120);
+}
+
+/* ---------- Timer (Pause, Halten, Cardio) ---------- */
+function startTimer(kind, secs, ref) {
+  S.active.rest = { kind, end: Date.now() + secs * 1000, total: secs, ei: ref.ei, si: ref.si, paused: null };
+  saveActive(true); ensureTick(); drawTimer();
+}
+function tick() {
+  const a = S.active;
+  if (!a || !a.rest) { clearInterval(tickH); tickH = null; removeTimer(); return; }
+  const r = a.rest;
+  if (r.paused != null) { drawTimer(Math.ceil(r.paused / 1000)); return; }
+  const left = Math.ceil((r.end - Date.now()) / 1000);
+  if (left <= 3 && left > 0 && r.pip !== left) { r.pip = left; beep(false); vib(60); }
+  if (left <= 0) return timerDone();
+  drawTimer(left);
+}
+function flashScreen() {
+  if (S.settings.flash === false) return;
+  const f = document.createElement('div'); f.className = 'flash'; document.body.appendChild(f); setTimeout(() => f.remove(), 1700);
+}
+function timerDone() {
+  const a = S.active, r = a.rest; a.rest = null; saveActive(true);
+  clearInterval(tickH); tickH = null;
+  beep(true); vib([280, 120, 280, 120, 450]); flashScreen();
+  if (r.kind === 'work' || r.kind === 'cardio') {
+    removeTimer(); const s = a.entries[r.ei] && a.entries[r.ei].sets[r.si];
+    if (s && r.kind === 'cardio') s.r = String(Math.round(r.total / 6) / 10).replace('.', ',');
+    if (s && !s.done) toggleSet(r.ei, r.si); else renderMain();
+    return;
+  }
+  const cur = findCurrent(a), el = $('#timer');
+  if (el) {
+    el.className = 'timer end'; el.dataset.key = 'end';
+    el.innerHTML = `<div class="t-info"><div style="font-weight:850;font-size:22px">Weiter geht's!</div><div style="font-weight:650">${cur ? `${esc(a.entries[cur.ei].name)} · Satz ${cur.si + 1}` : 'Letzter Satz'}</div></div><button class="btn sm" style="background:rgba(0,0,0,.15);color:inherit" data-act="t-close">OK</button>`;
+    setTimeout(() => { if ($('#timer') && $('#timer').classList.contains('end')) removeTimer(); }, 4000);
+  }
+  renderMain(); setTimeout(scrollToCurrent, 100);
+}
+function drawTimer(left) {
+  const a = S.active; if (!a || !a.rest) return;
+  const r = a.rest; if (left == null) left = r.paused != null ? Math.ceil(r.paused / 1000) : Math.ceil((r.end - Date.now()) / 1000);
+  let el = $('#timer');
+  const C = 2 * Math.PI * 38, frac = Math.max(0, Math.min(1, left / r.total)), key = r.kind + (r.paused != null ? 'p' : '');
+  if (!el || el.dataset.key !== key) {
+    if (el) el.remove();
+    el = document.createElement('div'); el.id = 'timer'; el.dataset.key = key; el.dataset.kind = r.kind;
+    el.className = 'timer' + (r.kind === 'work' ? ' work' : r.kind === 'cardio' ? ' cardio' : '');
+    let nextTxt = '', kindTxt = 'Pause', btns = '';
+    if (r.kind === 'rest') {
+      const c = findCurrent(a);
+      if (c) { const e = a.entries[c.ei], s = e.sets[c.si]; nextTxt = `Als Nächstes: ${esc(e.name)} <span>· Satz ${c.si + 1}${e.type === 'reps' ? ` · ${fmtW(s.w)} kg × ${esc(s.r || '?')}` : ''}</span>`; }
+      btns = `<button data-act="t-minus">−15</button><button data-act="t-plus">+15</button><button class="skip" data-act="t-skip">Überspringen</button>`;
+    } else if (r.kind === 'work') {
+      kindTxt = 'Halten'; nextTxt = `${esc(a.entries[r.ei].name)} <span>· Satz ${r.si + 1}</span>`;
+      btns = `<button data-act="t-minus">−15</button><button data-act="t-plus">+15</button><button class="skip" data-act="t-skip">Fertig</button>`;
+    } else {
+      kindTxt = r.paused != null ? 'Cardio · pausiert' : 'Cardio'; nextTxt = `${esc(a.entries[r.ei].name)} <span>· Ziel ${fmt(r.total / 60, 1)} Min.</span>`;
+      btns = `<button data-act="t-pause">${r.paused != null ? '▶ Weiter' : '❚❚ Pause'}</button><button class="skip" data-act="t-skip">Fertig</button>`;
+    }
+    el.innerHTML = `<div class="ring"><svg viewBox="0 0 86 86"><circle class="bg" cx="43" cy="43" r="38"/><circle class="fg" cx="43" cy="43" r="38" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="0"/></svg><b class="t-val"></b></div>
+      <div class="t-info"><div class="t-kind">${kindTxt}</div><div class="t-next">${nextTxt}</div><div class="t-btns">${btns}</div></div>`;
+    document.body.appendChild(el); $('main') && $('main').classList.add('has-timer');
+  }
+  el.querySelector('.t-val').textContent = mmss(Math.max(0, left));
+  el.querySelector('.t-val').classList.toggle('long', left >= 600);
+  el.querySelector('.fg').style.strokeDashoffset = (C * (1 - frac)).toFixed(1);
+  el.classList.toggle('final', r.paused == null && left <= 3 && left > 0);
+}
+async function handleNotify() {
+  clearTimeout(notifyT);
+  const a = S.active;
+  if (!document.hidden || !a || !a.rest || a.rest.paused != null || !S.settings.notify || !('Notification' in window) || Notification.permission !== 'granted') return;
+  const ms = a.rest.end - Date.now(); if (ms <= 0) return;
+  const kind = a.rest.kind, cur = findCurrent(a);
+  notifyT = setTimeout(async () => {
+    try {
+      const reg = await navigator.serviceWorker.getRegistration();
+      const body = cur ? `${a.entries[cur.ei].name} · Satz ${cur.si + 1}` : 'Weiter geht’s!';
+      if (reg) reg.showNotification(kind === 'cardio' ? 'Cardio geschafft!' : kind === 'work' ? 'Zeit um!' : 'Pause vorbei', { body, tag: 'rest', renotify: true, vibrate: [300, 120, 300], icon: 'icon-192.png', badge: 'icon-192.png' });
+    } catch (e) { }
+  }, ms);
+}
+
+/* ---------- Speichern & Feiern ---------- */
+async function saveSession() {
+  const a = S.active; if (!a) return;
+  const prs = [];
+  const sess = {
+    id: a.id, planId: a.extra ? XP : (a.planId || S.planId), extra: !!a.extra, templateId: a.templateId || null, dayId: a.dayId, dayName: a.dayName, start: a.start, end: Date.now(),
+    entries: a.entries.map(e => ({ exId: e.exId, name: e.name, type: e.type, target: e.target, rest: e.rest, memo: (e.memo || '').trim(), wu: e.wu && e.wu.done ? { w: num(e.wu.w), r: num(e.wu.r) } : null, sets: e.sets.map(s => ({ w: num(s.w), r: num(s.r), done: !!s.done })) }))
+  };
+  sess.entries.forEach(e => {
+    if (e.type !== 'reps') return;
+    const best = Math.max(0, ...e.sets.filter(s => s.done).map(s => s.w)); if (!best) return;
+    let prev = 0, had = false;
+    S.sessions.forEach(o => o.entries.forEach(x => { if (x.exId === e.exId) x.sets.forEach(z => { if (z.done) { had = true; prev = Math.max(prev, z.w); } }); }));
+    if (had && best > prev) prs.push({ exId: e.exId, name: e.name, w: best, prev });
+  });
+  sess.prs = prs;
+  await DB.put('sessions', sess); S.sessions.push(sess);
+  stopTimer(); S.active = null; saveActive(true); wakeOff();
+  while (sheets.length) closeSheet();
+  render(); const mm = $('main'); if (mm) mm.scrollTop = 0;
+  celebrate(sess, prs);
+}
+function celebrate(sess, prs) {
+  const sets = sess.entries.reduce((n, e) => n + e.sets.filter(s => s.done).length, 0), vol = sessionVolume(sess), mins = Math.round((sess.end - sess.start) / 60000);
+  const st = streakInfo();
+  const streakTxt = st.thisDone ? (st.streak > 1 ? `🔥 ${st.streak}. Woche in Folge geschafft!` : '🔥 Woche komplett geschafft!')
+    : st.streak > 0 ? `🔥 Serie: ${st.streak} ${st.streak === 1 ? 'Woche' : 'Wochen'} – noch ${st.need - st.cnt} ${st.need - st.cnt === 1 ? 'Training' : 'Trainings'} diese Woche`
+      : `Noch ${st.need - st.cnt} ${st.need - st.cnt === 1 ? 'Training' : 'Trainings'}, dann ist diese Woche komplett.`;
+  const rec = openSheet({
+    title: 'Training gespeichert',
+    body: `<div class="cele-wm">${WORDMARK}</div><h2 style="text-align:center;margin:6px 0 14px;font-size:24px">${esc(sess.dayName)} geschafft!</h2>
+      <div class="grid3" style="margin-bottom:12px"><div class="stat" style="background:var(--s2)"><b class="num" data-count="${mins}" data-fmt="min">0</b><span>Minuten</span></div><div class="stat" style="background:var(--s2)"><b class="num" data-count="${sets}">0</b><span>Sätze</span></div><div class="stat" style="background:var(--s2)"><b class="num" data-count="${vol / 1000}" data-fmt="t">0</b><span>Tonnen</span></div></div>
+      ${prs.map(p => `<div class="rec-card"><span>${IC.trophy}</span><div class="grow"><div class="tiny" style="font-weight:800;letter-spacing:.06em;text-transform:uppercase">Neuer Rekord</div><b>${esc(p.name)}</b><div class="small num">${fmtW(p.prev)} → <b>${fmtW(p.w)} kg</b></div></div></div>`).join('')}
+      <div class="streak">${streakTxt}</div>
+      ${sess.extra && !sess.templateId && sess.entries.length ? `<div class="card" style="background:var(--s2);margin-top:14px"><b>Als Einzeleinheit merken?</b><p class="tiny muted" style="margin:4px 0 10px">Dann kannst du diese Übungen später mit einem Tipp wieder starten.</p><div class="row"><input class="inp" id="tpl-name" placeholder="z. B. Schnelles Cardio" value="${esc(sess.dayName === 'Freies Training' ? '' : sess.dayName)}"><button class="btn pri" data-act="tpl-save" data-id="${sess.id}">Merken</button></div></div>` : ''}`,
+    foot: `<button class="btn pri block" data-act="close-sheet">Super</button>`
+  });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t0 = performance.now(), els = rec.sh.querySelectorAll('[data-count]');
+  const step = now => {
+    const k = reduce ? 1 : Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
+    els.forEach(el => { const v = +el.dataset.count * e; el.textContent = el.dataset.fmt === 't' ? fmt(v, 2) : Math.round(v); });
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  if (!reduce) confetti();
+  vib([40, 60, 40]); beep(true);
+}
+function confetti() {
+  const box = document.createElement('div'); box.className = 'confetti';
+  const cols = ['#c8ff3d', '#c8ff3d', '#e4ff80', '#ffffff', '#ffb547'];
+  for (let i = 0; i < 46; i++) {
+    const p = document.createElement('i'); const s = 6 + Math.random() * 8;
+    p.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;background:${cols[i % cols.length]};animation-delay:${Math.random() * .35}s;animation-duration:${1.4 + Math.random() * 1.1}s;--dx:${(Math.random() - .5) * 120}px;border-radius:${Math.random() > .5 ? '50%' : '3px'}`;
+    box.appendChild(p);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3000);
+}
+
+/* ---------- Einzeleinheiten ---------- */
+function startExtra(tpl) {
+  if (S.active) { toast('Es läuft bereits ein Training.'); S.tab = 'train'; render(); return; }
+  unlockAudio();
+  S.active = { id: uid(), planId: XP, extra: true, templateId: tpl ? tpl.id : null, dayId: tpl ? tpl.id : null, dayName: tpl ? tpl.name : 'Freies Training', start: Date.now(), entries: tpl ? tpl.items.map(makeEntry) : [], rest: null };
+  saveActive(true); S.tab = 'train'; while (sheets.length) closeSheet();
+  render(); wakeOn(); vib(30);
+  if (!tpl) setTimeout(() => ACT['live-add'](), 350); else setTimeout(scrollToCurrent, 200);
+}
+
+/* ---------- Tag / Einzeleinheit bearbeiten (mit Drag & Drop) ---------- */
+function addToDay(exId, dayId, pl) {
+  const day = getDayObj(pl, dayId); if (!day) return;
+  const it = newItemFor(exId); day.items.push(it); savePl(pl);
+  if (S.active && S.active.dayId === dayId && (pl === XP ? S.active.extra : (S.active.planId || 'p1') === S.planId && !S.active.extra)) { S.active.entries.push(makeEntry(it)); saveActive(true); }
+  toast(`${getEx(exId).name} → ${day.name}`);
+}
+function newItemFor(exId) {
+  const t = getEx(exId).type || 'reps';
+  return { uid: uid(), exId, sets: t === 'cardio' ? 1 : 3, target: t === 'cardio' ? '15 Min.' : t === 'time' ? '45 Sek.' : t === 'bw' ? '12–15' : '10–12', rest: t === 'cardio' ? 0 : 60, note: '', type: t };
+}
+function openDayEdit(dayId, pl) {
+  pl = pl || S.planId;
+  const render = () => {
+    const d = getDayObj(pl, dayId); if (!d) return '<p class="muted">Wurde gelöscht.</p>';
+    return `<label class="field"><span>${pl === XP ? 'Name der Einzeleinheit' : 'Name des Trainingstags'}</span><input class="inp" data-dayname="${d.id}" data-pl="${pl}" value="${esc(d.name)}"></label>
+      <div class="label">Übungen (${d.items.length}) <span style="text-transform:none;letter-spacing:0;font-weight:600">· Reihenfolge am Griff ziehen</span></div>
+      <div data-sort="day" data-pl="${pl}" data-day="${d.id}">${d.items.map((it, i) => `<div class="edit-item" data-sid="${i}">
+        ${thumb(getEx(it.exId))}<div class="grow" data-act="it-edit" data-day="${d.id}" data-pl="${pl}" data-i="${i}" style="cursor:pointer;min-width:0"><b style="font-size:14px">${esc(itemName(it))}</b><div class="muted small num">${itemLine(it)}</div></div>
+        <button class="icon-btn" style="width:34px;height:34px;background:var(--s3);color:var(--red)" data-act="it-del" data-day="${d.id}" data-pl="${pl}" data-i="${i}" aria-label="Entfernen">${IC.trash}</button>${DRAG}</div>`).join('')}</div>
+      <button class="btn block" style="margin-top:8px" data-act="pick-for-day" data-day="${d.id}" data-pl="${pl}">${IC.plus} Übung aus Katalog hinzufügen</button>
+      ${pl === XP || S.plan.days.length > 1 ? `<button class="btn ghost danger block" style="margin-top:14px" data-act="day-del" data-day="${d.id}" data-pl="${pl}">${IC.trash} ${pl === XP ? 'Einzeleinheit löschen' : 'Diesen Tag löschen'}</button>` : ''}`;
+  };
+  openSheet({ title: pl === XP ? 'Einzeleinheit bearbeiten' : 'Trainingstag bearbeiten', full: true, render, foot: `<button class="btn pri block" data-act="close-sheet">Fertig</button>` });
+}
+function openItemEdit(dayId, i, pl) {
+  const d = getDayObj(pl, dayId), it = d.items[i], ex = getEx(it.exId), t = typeOf(it);
+  const canWu = ex.cat !== 'stretch' && ex.cat !== 'cardio';
+  const rec = openSheet({
+    title: esc(ex.name),
+    body: `<label class="field"><span>Anzeigename (optional)</span><input class="inp" id="f-label" value="${esc(it.label || '')}" placeholder="${esc(ex.name)}"></label>
+      <label class="field"><span>Art</span><select class="inp" id="f-type"><option value="reps" ${t === 'reps' ? 'selected' : ''}>Gewicht × Wiederholungen</option><option value="bw" ${t === 'bw' ? 'selected' : ''}>Nur Wiederholungen</option><option value="time" ${t === 'time' ? 'selected' : ''}>Zeit halten (Sekunden)</option><option value="cardio" ${t === 'cardio' ? 'selected' : ''}>Cardio (Minuten)</option></select></label>
+      <div class="grid2"><label class="field"><span>Sätze</span><div class="stepper"><button data-step="f-sets" data-d="-1">−</button><input id="f-sets" inputmode="numeric" value="${it.sets}"><button data-step="f-sets" data-d="1">+</button></div></label>
+      <label class="field"><span>Pause (Sek.)</span><div class="stepper"><button data-step="f-rest" data-d="-15">−</button><input id="f-rest" inputmode="numeric" value="${it.rest}"><button data-step="f-rest" data-d="15">+</button></div></label></div>
+      <label class="field"><span>Ziel (z. B. 10–12, 45 Sek., 15 Min.)</span><input class="inp" id="f-target" value="${esc(it.target)}"></label>
+      ${canWu ? `<label class="list-row" style="cursor:pointer;padding:10px 0"><div class="grow"><b>Aufwärmsatz</b><div class="tiny muted">1 leichter Satz vor Satz 1</div></div><input type="checkbox" id="f-wu" class="cbx" ${it.wu === false ? '' : 'checked'}></label>` : ''}
+      <label class="field"><span>Hinweis zur Ausführung</span><textarea class="inp" id="f-note">${esc(it.note || '')}</textarea></label>`,
+    foot: `<button class="btn grow" data-act="close-sheet">Abbrechen</button><button class="btn pri grow" id="f-save">Speichern</button>`
+  });
+  rec.sh.querySelector('#f-save').onclick = () => {
+    const g = id => rec.sh.querySelector(id).value;
+    it.label = g('#f-label').trim() || undefined; it.type = g('#f-type'); it.sets = Math.max(1, Math.min(12, parseInt(g('#f-sets')) || 1));
+    it.rest = Math.max(0, Math.min(900, parseInt(g('#f-rest')) || 0)); it.target = g('#f-target').trim() || '10'; it.note = g('#f-note').trim();
+    const wb = rec.sh.querySelector('#f-wu'); if (wb) { if (wb.checked) delete it.wu; else it.wu = false; }
+    savePl(pl); closeSheet(); refreshSheets(); renderMain(); toast('Gespeichert');
+  };
+}
+
+/* ---------- Drag & Drop ---------- */
+let drag = null;
+document.addEventListener('pointerdown', e => {
+  const h = e.target.closest('[data-drag]'); if (!h) return;
+  const item = h.closest('[data-sid]'), list = h.closest('[data-sort]'); if (!item || !list) return;
+  e.preventDefault();
+  const items = [...list.querySelectorAll(':scope > [data-sid]')], from = items.indexOf(item), r = item.getBoundingClientRect();
+  const ph = document.createElement('div'); ph.className = 'sort-ph'; ph.style.height = r.height + 'px';
+  list.insertBefore(ph, item);
+  item.classList.add('dragging');
+  Object.assign(item.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', zIndex: 55, pointerEvents: 'none' });
+  drag = { item, ph, list, from, offY: e.clientY - r.top, scroller: list.closest('main, .sh-body'), y: e.clientY };
+  vib(25);
+}, { passive: false });
+document.addEventListener('pointermove', e => {
+  if (!drag) return; e.preventDefault();
+  drag.y = e.clientY; drag.item.style.top = (e.clientY - drag.offY) + 'px';
+  const sibs = [...drag.list.querySelectorAll(':scope > [data-sid]')].filter(x => x !== drag.item);
+  const before = sibs.find(x => { const b = x.getBoundingClientRect(); return e.clientY < b.top + b.height / 2; });
+  if (before) { if (drag.ph.nextSibling !== before) drag.list.insertBefore(drag.ph, before); }
+  else if (sibs.length && drag.ph !== drag.list.lastElementChild) drag.list.appendChild(drag.ph);
+  if (drag.scroller) { const sr = drag.scroller.getBoundingClientRect(); if (e.clientY < sr.top + 70) drag.scroller.scrollTop -= 12; else if (e.clientY > sr.bottom - 110) drag.scroller.scrollTop += 12; }
+}, { passive: false });
+function endDrag() {
+  if (!drag) return;
+  const { item, ph, list, from } = drag; drag = null;
+  const order = [...list.children].filter(c => c === ph || (c.dataset.sid != null && c !== item));
+  const to = order.indexOf(ph);
+  item.classList.remove('dragging'); item.removeAttribute('style'); ph.replaceWith(item);
+  if (to < 0 || to === from) return;
+  const mv = arr => { const [x] = arr.splice(from, 1); arr.splice(to, 0, x); };
+  if (list.dataset.sort === 'day') { const d = getDayObj(list.dataset.pl, list.dataset.day); if (d) { mv(d.items); savePl(list.dataset.pl); refreshSheets(); renderMain(); } }
+  else if (list.dataset.sort === 'live' && S.active) {
+    const a = S.active, ru = a.rest ? a.entries[a.rest.ei] : null;
+    mv(a.entries); if (ru) a.rest.ei = a.entries.indexOf(ru);
+    saveActive(true); renderMain(); if (a.rest) { const el = $('#timer'); if (el) el.dataset.key = ''; drawTimer(); }
+  }
+  vib(15);
+}
+document.addEventListener('pointerup', endDrag);
+document.addEventListener('pointercancel', endDrag);
+
+/* ---------- Pläne: kopieren & einfügen ---------- */
+function openPlans() {
+  const render = () => S.plans.map(p => `<div class="card row" style="background:var(--s2);padding:12px 14px"><button class="grow" style="text-align:left" data-act="plan-select" data-id="${p.id}"><b>${esc(p.name)}</b><div class="muted small">${p.days.length} Tage · ${p.days.reduce((n, d) => n + d.items.length, 0)} Übungen</div></button>${p.id === S.planId ? `<span class="badge acc">Aktiv</span>` : ''}<button class="icon-btn" style="width:36px;height:36px;background:var(--s3)" data-act="plan-menu" data-id="${p.id}" aria-label="Plan bearbeiten">${IC.edit}</button></div>`).join('') + `<div class="grid2"><button class="btn" data-act="plan-new">${IC.plus} Neuer Plan</button><button class="btn" data-act="plan-paste">${IC.download} Plan einfügen</button></div>`;
+  openSheet({ title: 'Trainingspläne', render });
+}
+function openPlanMenu(id) {
+  const p = S.plans.find(x => x.id === id); if (!p) return;
+  const rec = openSheet({
+    title: 'Plan bearbeiten',
+    body: `<label class="field"><span>Name</span><input class="inp" id="pm-name" value="${esc(p.name)}"></label>
+      <button class="btn block" id="pm-copy" style="margin-bottom:10px">${IC.share} Plan kopieren / teilen</button>
+      <div class="grid2"><button class="btn" id="pm-dup">Duplizieren</button>${S.plans.length > 1 ? `<button class="btn danger" id="pm-del">${IC.trash} Löschen</button>` : '<span></span>'}</div>`,
+    foot: `<button class="btn grow" data-act="close-sheet">Abbrechen</button><button class="btn pri grow" id="pm-save">Speichern</button>`
+  });
+  rec.sh.querySelector('#pm-save').onclick = () => { p.name = rec.sh.querySelector('#pm-name').value.trim() || p.name; savePlan(); closeSheet(); refreshSheets(); renderMain(); };
+  rec.sh.querySelector('#pm-copy').onclick = () => openPlanExport(p);
+  rec.sh.querySelector('#pm-dup').onclick = () => { const c = JSON.parse(JSON.stringify(p)); c.id = 'p' + uid(); c.name = p.name + ' (Kopie)'; c.days.forEach(d => d.items.forEach(i => i.uid = uid())); S.plans.push(c); savePlan(); closeSheet(); refreshSheets(); toast('Plan dupliziert'); };
+  const del = rec.sh.querySelector('#pm-del');
+  if (del) del.onclick = async () => { closeSheet(); const ok = await confirmSheet('Plan löschen?', `„${esc(p.name)}“ wird gelöscht. Dein Trainingsverlauf bleibt erhalten.`, 'Löschen', true); if (!ok) return; S.plans = S.plans.filter(x => x !== p); if (S.planId === p.id) { S.planId = S.plans[0].id; DB.set('planId', S.planId); } savePlan(); refreshSheets(); renderMain(); };
+}
+function planToText(p) {
+  const o = { spotme: 'plan', v: 1, name: p.name, days: p.days.map(d => ({ name: d.name, items: d.items.map(it => { const x = { ex: it.exId, name: getEx(it.exId).name, sets: it.sets, target: it.target, rest: it.rest, type: typeOf(it) }; if (it.note) x.note = it.note; if (it.label) x.label = it.label; if (it.wu === false) x.wu = false; return x; }) })) };
+  return 'SPOT.ME Plan – in SpotMe unter „Trainingspläne → Plan einfügen“ einfügen:\n' + JSON.stringify(o);
+}
+function openPlanExport(p) {
+  const txt = planToText(p);
+  const rec = openSheet({
+    title: 'Plan kopieren',
+    body: `<p class="small muted" style="margin:0 0 10px">Füge den Text im Chat ein, damit dein Plan angepasst werden kann, oder schick ihn an Freunde. Die bekommen ihn mit „Plan einfügen“ in ihr SpotMe.</p><textarea class="inp" readonly style="height:150px;font-size:12px" id="pe-txt">${esc(txt)}</textarea>`,
+    foot: `${navigator.share ? `<button class="btn grow" id="pe-share">${IC.share} Teilen</button>` : ''}<button class="btn pri grow" id="pe-copy">Kopieren</button>`
+  });
+  rec.sh.querySelector('#pe-copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(txt); toast('Plan kopiert'); } catch (e) { const t = rec.sh.querySelector('#pe-txt'); t.focus(); t.select(); toast('Text markiert – jetzt kopieren'); }
+  };
+  const sh = rec.sh.querySelector('#pe-share'); if (sh) sh.onclick = () => navigator.share({ title: `SPOT.ME Plan: ${p.name}`, text: txt }).catch(() => { });
+}
+function parsePlanText(txt) {
+  const i = txt.indexOf('{'), j = txt.lastIndexOf('}'); if (i < 0 || j < i) throw new Error('kein JSON');
+  const o = JSON.parse(txt.slice(i, j + 1)); if (!o || !Array.isArray(o.days) || !o.days.length) throw new Error('keine Tage'); return o;
+}
+function resolveEx(x) {
+  if (x.ex && (VARIANTS[x.ex] || S.custom.some(c => c.id === x.ex))) return { exId: x.ex };
+  const nm = String(x.name || x.ex || '').trim().toLowerCase(); if (!nm) return { isNew: true, name: 'Neue Übung' };
+  const ids = Object.keys(VARIANTS).concat(S.custom.map(c => c.id));
+  const hit = ids.find(id => getEx(id).name.toLowerCase() === nm) || ids.find(id => { const e = getEx(id); return e.baseName.toLowerCase() === nm; });
+  return hit ? { exId: hit } : { isNew: true, name: x.name || x.ex };
+}
+function openPlanPaste() {
+  const rec = openSheet({
+    title: 'Plan einfügen', full: true,
+    body: `<p class="small muted" style="margin:0 0 10px">Füge hier den Plan-Text aus dem Chat oder von einem Freund ein. Dein bestehender Plan und dein Verlauf bleiben unverändert – der Plan kommt als neuer Plan dazu.</p>
+      <textarea class="inp" id="pp-txt" style="height:150px;font-size:12px" placeholder="SPOT.ME Plan … { … }"></textarea>
+      <div class="grid2" style="margin-top:10px">${navigator.clipboard && navigator.clipboard.readText ? `<button class="btn" id="pp-clip">Aus Zwischenablage</button>` : '<span></span>'}<button class="btn pri" id="pp-check">Prüfen</button></div>
+      <div id="pp-prev"></div>`
+  });
+  const ta = rec.sh.querySelector('#pp-txt'), prev = rec.sh.querySelector('#pp-prev');
+  const clip = rec.sh.querySelector('#pp-clip');
+  if (clip) clip.onclick = async () => { try { ta.value = await navigator.clipboard.readText(); check(); } catch (e) { toast('Bitte lange ins Feld tippen und „Einfügen“ wählen.'); } };
+  let parsed = null;
+  const check = () => {
+    try { parsed = parsePlanText(ta.value); } catch (e) { parsed = null; prev.innerHTML = `<div class="note" style="color:var(--red);margin-top:12px">Das sieht nicht wie ein SPOT.ME-Plan aus. Bitte den kompletten Text einfügen.</div>`; return; }
+    let newCnt = 0;
+    prev.innerHTML = `<div class="label">Vorschau</div><label class="field"><span>Name des Plans</span><input class="inp" id="pp-name" value="${esc(parsed.name || 'Importierter Plan')}"></label>` +
+      parsed.days.map((d, i) => `<div class="card" style="background:var(--s2);padding:12px 14px"><b>${esc(d.name || 'Tag ' + (i + 1))}</b><ul class="pp-list">${(d.items || []).map(x => { const r = resolveEx(x); if (r.isNew) newCnt++; return `<li>${esc(r.isNew ? r.name : getEx(r.exId).name)} <span class="muted">· ${esc(x.sets || 3)} × ${esc(x.target || '')}</span>${r.isNew ? ' <span class="badge" style="color:var(--warm)">neu</span>' : ''}</li>`; }).join('')}</ul></div>`).join('') +
+      (newCnt ? `<p class="tiny muted">${newCnt} Übung(en) kennt SpotMe noch nicht – sie werden als eigene Übungen angelegt.</p>` : '') +
+      `<button class="btn pri block" id="pp-go" style="margin-top:6px">${IC.check} Plan anlegen</button>`;
+    prev.querySelector('#pp-go').onclick = () => importPlan(parsed, prev.querySelector('#pp-name').value.trim());
+    prev.scrollIntoView({ behavior: 'smooth' });
+  };
+  rec.sh.querySelector('#pp-check').onclick = check;
+}
+function importPlan(o, name) {
+  const p = { id: 'p' + uid(), name: name || o.name || 'Importierter Plan', days: [] };
+  const created = {};
+  o.days.forEach((d, i) => {
+    const l = nextDayLetter(p);
+    p.days.push({ id: l, name: d.name || 'Tag ' + l, items: (d.items || []).map(x => {
+      let r = resolveEx(x), exId = r.exId;
+      if (r.isNew) {
+        const key = r.name.toLowerCase();
+        if (!created[key]) { const c = { id: 'c_' + uid(), name: r.name, cat: x.type === 'cardio' ? 'cardio' : 'gym', p: [MUSCLES[x.muscle] ? x.muscle : 'core'], eq: [], type: x.type && x.type !== 'reps' ? x.type : undefined, steps: [] }; S.custom.push(c); created[key] = c.id; }
+        exId = created[key];
+      }
+      const t = ['reps', 'bw', 'time', 'cardio'].includes(x.type) ? x.type : (getEx(exId).type || 'reps');
+      const it = { uid: uid(), exId, sets: Math.max(1, Math.min(12, parseInt(x.sets) || (t === 'cardio' ? 1 : 3))), target: String(x.target || (t === 'cardio' ? '15 Min.' : '10–12')), rest: Math.max(0, Math.min(900, parseInt(x.rest ?? 60) || 0)), note: x.note || '', type: t };
+      if (x.label) it.label = x.label; if (x.wu === false) it.wu = false;
+      return it;
+    }) });
+  });
+  S.plans.push(p); S.planId = p.id; savePlan(); saveCustom(); DB.set('planId', S.planId);
+  while (sheets.length) closeSheet(); S.tab = 'train'; renderMain(); toast(`Plan „${p.name}“ angelegt und aktiv`);
+}
+
+/* ---------- Einstellungen ---------- */
+function openSettings() {
+  const tg = (k, title, sub, def = true) => `<div class="list-row" data-act="toggle-set" data-k="${k}" style="cursor:pointer"><div class="grow"><b>${title}</b>${sub ? `<div class="tiny muted">${sub}</div>` : ''}</div><div class="toggle ${(S.settings[k] ?? def) ? 'on' : ''}"></div></div>`;
+  const nr = (k, title, unit, step, min, max, def) => `<div class="list-row"><div class="grow"><b>${title}</b></div><div class="stepper sm"><button data-act="set-step" data-k="${k}" data-d="${-step}" data-min="${min}" data-max="${max}" data-def="${def}">−</button><span class="num">${S.settings[k] ?? def} ${unit}</span><button data-act="set-step" data-k="${k}" data-d="${step}" data-min="${min}" data-max="${max}" data-def="${def}">+</button></div></div>`;
+  const render = () => `<div class="label">Training</div><div class="card" style="padding:2px 16px;background:var(--s2)">
+      ${tg('sound', 'Ton am Pausenende', 'Kurze Signaltöne bei 3-2-1 und am Ende')}
+      ${tg('vibrate', 'Vibration', 'Vibriert am Ende der Pause')}
+      ${tg('flash', 'Bildschirm-Blitz am Pausenende', 'Der Bildschirm blinkt grün – ideal fürs iPhone')}
+      ${tg('wake', 'Bildschirm anlassen', 'Display bleibt während des Trainings an')}
+      ${tg('notify', 'Benachrichtigung im Hintergrund', 'Meldung, wenn die Pause endet und die App nicht offen ist', false)}</div>
+    <div class="label">Aufwärmsatz</div><div class="card" style="padding:2px 16px;background:var(--s2)">
+      ${tg('wuOn', 'Aufwärmsatz vor jeder Übung', 'Pro Übung in den Übungseinstellungen abschaltbar')}
+      ${nr('wuPct', 'Gewicht', '%', 5, 20, 90, 50)}
+      ${nr('wuReps', 'Wiederholungen', 'Wdh.', 1, 3, 30, 10)}
+      ${nr('wuRest', 'Pause danach', 's', 15, 0, 300, 45)}</div>
+    <div class="label">Daten & Backup</div>
+    <p class="small muted" style="margin:0 2px 10px">Alle Daten liegen nur auf diesem Handy. Exportiere regelmäßig ein Backup (inkl. Fotos), z. B. nach Google Drive.${S.settings.lastBackup ? ` Letztes Backup: ${dDate(S.settings.lastBackup)}.` : ''}</p>
+    <div class="grid2"><button class="btn" data-act="export">${IC.download} Exportieren</button><button class="btn" data-act="import">${IC.upload} Importieren</button></div>
+    <div class="label">Zurücksetzen</div>
+    <button class="btn block" data-act="reset-plan" style="margin-bottom:8px">Aktiven Plan auf Vorlage zurücksetzen</button>
+    <button class="btn block danger" data-act="wipe">Alle Daten löschen</button>
+    <div style="text-align:center;margin-top:24px"><div class="cele-wm small-wm">${WORDMARK}</div><p class="tiny muted" style="margin-top:6px" id="storage-info">Version ${APP_VERSION}</p></div>`;
+  openSheet({ title: 'Einstellungen', full: true, render });
+  if (navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(async est => { const el = $('#storage-info'); const pers = navigator.storage.persisted ? await navigator.storage.persisted() : false; if (el) el.textContent += ` · ${fmt(est.usage / 1048576, 1)} MB belegt${pers ? ' · dauerhaft gespeichert' : ''}`; });
+}
+
+/* ---------- Kamera: volles Bild, Zoom, Objektive, Selbstauslöser ---------- */
+const CAM_T = [0, 3, 10, 20];
+const camTLabel = () => `⏱ ${cam && cam.timer ? cam.timer + ' s' : 'Aus'}`;
+async function openCamera(kind) {
+  pendingKind = kind;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { pickPhotoFile(); return; }
+  const wk = isoWeek(new Date()).key;
+  const prev = S.photos.filter(p => p.kind === kind && p.week !== wk).sort((a, b) => b.date - a.date)[0];
+  removeViewer();
+  cam = { facing: 'user', timer: S.settings.camTimer || 0, stream: null, kind, devId: null, devs: [] };
+  viewer = document.createElement('div'); viewer.className = 'viewer cam';
+  viewer.innerHTML = `<div class="v-bar"><div class="grow"><b>${kind === 'front' ? 'Frontfoto' : 'Seitenfoto'}</b><div class="tiny muted">${prev ? 'Richte dich an der Schablone der Vorwoche aus' : 'Erstes Foto – ab nächster Woche mit Schablone'}</div></div><button class="icon-btn" data-act="cam-close" aria-label="Schließen">${IC.x}</button></div>
+    <div class="cam-stage"><video playsinline autoplay muted></video>${prev ? `<img class="ghost" src="${photoURL(prev)}" alt="">` : ''}<div class="cam-count"></div></div>
+    <div class="cam-sliders">${prev ? `<div class="cam-op"><span class="tiny muted">Schablone</span><input type="range" min="0" max="80" value="35" class="ghost-op"></div>` : ''}<div class="cam-op cam-zoom" hidden><span class="tiny muted">Zoom</span><input type="range" class="zoom-r"><b class="tiny zoom-v"></b></div></div>
+    <div class="cam-ctrl"><button class="btn sm" data-act="cam-gallery">Galerie</button><button class="shutter" data-act="cam-shot" aria-label="Foto aufnehmen"></button><div class="row" style="gap:6px"><button class="btn sm cam-tbtn ${cam.timer ? 'on' : ''}" data-act="cam-timer">${camTLabel()}</button><button class="btn sm" data-act="cam-flip" aria-label="Kamera wechseln">⇄</button></div></div>`;
+  document.body.appendChild(viewer); ovOpened();
+  await startStream();
+}
+async function startStream() {
+  if (!cam || !viewer) return;
+  stopStream();
+  try {
+    const v = cam.devId ? { deviceId: { exact: cam.devId } } : { facingMode: cam.facing };
+    cam.stream = await navigator.mediaDevices.getUserMedia({ video: Object.assign(v, { width: { ideal: 1920 }, height: { ideal: 1440 } }), audio: false });
+    const vid = viewer.querySelector('video'); vid.srcObject = cam.stream;
+    viewer.classList.toggle('mirror', cam.facing === 'user');
+    const tr = cam.stream.getVideoTracks()[0], caps = tr.getCapabilities ? tr.getCapabilities() : {}, zb = viewer.querySelector('.cam-zoom');
+    if (caps.zoom && caps.zoom.max > caps.zoom.min) {
+      const z = viewer.querySelector('.zoom-r'), cur = (tr.getSettings && tr.getSettings().zoom) || caps.zoom.min;
+      z.min = caps.zoom.min; z.max = caps.zoom.max; z.step = caps.zoom.step || 0.1; z.value = cur; zb.hidden = false; viewer.querySelector('.zoom-v').textContent = fmt(cur, 1) + '×';
+    } else zb.hidden = true;
+    try { cam.devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput'); } catch (e) { }
+  } catch (e) {
+    closeViewer(); toast('Kamera nicht verfügbar – wähle ein Foto aus der Galerie.'); setTimeout(pickPhotoFile, 300);
+  }
+}
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.classList.contains('zoom-r') && cam && cam.stream) { const tr = cam.stream.getVideoTracks()[0]; tr.applyConstraints({ advanced: [{ zoom: +t.value }] }).catch(() => { }); const v = viewer && viewer.querySelector('.zoom-v'); if (v) v.textContent = fmt(+t.value, 1) + '×'; return; }
+  if (t.classList.contains('set-inp') && !t.classList.contains('wu-inp') && S.active && t.dataset.f === 'w' && t.dataset.si === '0') {
+    const en = S.active.entries[+t.dataset.ei]; if (en && en.wu && en.wu.auto && !en.wu.done) { const w = $(`.wu-inp[data-ei="${t.dataset.ei}"][data-wf="w"]`); if (w) w.value = wuW(en); } return;
+  }
+  if (t.classList.contains('wu-inp') && S.active) { const en = S.active.entries[+t.dataset.ei]; if (en && en.wu) { en.wu[t.dataset.wf] = t.value.trim(); if (t.dataset.wf === 'w') en.wu.auto = false; saveActive(); } }
+});
+
+/* ---------- Aktionen ---------- */
+Object.assign(ACT, {
+  'play': t => {
+    unlockAudio(); const ei = +t.dataset.ei, si = +t.dataset.si, e = S.active.entries[ei], s = e.sets[si]; if (s.done) return;
+    if (e.type === 'cardio') startTimer('cardio', Math.max(1, Math.round((num(s.r) || num(parseLow(e.target)) || 15) * 60)), { ei, si });
+    else startTimer('work', parseInt(s.r) || 30, { ei, si });
+    vib(30);
+  },
+  't-pause': () => { const r = S.active && S.active.rest; if (!r || r.kind !== 'cardio') return; if (r.paused == null) r.paused = Math.max(0, r.end - Date.now()); else { r.end = Date.now() + r.paused; r.paused = null; } saveActive(true); drawTimer(); },
+  't-skip': () => {
+    const a = S.active, r = a && a.rest; if (!r) return;
+    if (r.kind === 'work') { r.end = Date.now(); r.paused = null; tick(); return; }
+    if (r.kind === 'cardio') {
+      const remain = r.paused != null ? r.paused : Math.max(0, r.end - Date.now());
+      const min = Math.max(0.1, Math.round((r.total * 1000 - remain) / 6000) / 10), s = a.entries[r.ei].sets[r.si];
+      s.r = String(min).replace('.', ','); a.rest = null; clearInterval(tickH); tickH = null; removeTimer();
+      if (!s.done) toggleSet(r.ei, r.si); else { saveActive(true); renderMain(); }
+      return;
+    }
+    stopTimer(); saveActive(true); setTimeout(scrollToCurrent, 50);
+  },
+  'wu-check': t => wuCheck(+t.dataset.ei),
+  'free-start': () => startExtra(null),
+  'tpl-start': t => { const d = getDayObj(XP, t.dataset.id); if (d && d.items.length) startExtra(d); else toast('Diese Einzeleinheit hat noch keine Übungen.'); },
+  'tpl-save': t => {
+    const s = S.sessions.find(x => x.id === t.dataset.id); if (!s) return;
+    const name = ($('#tpl-name') && $('#tpl-name').value.trim()) || 'Einzeleinheit';
+    const d = { id: 'x' + uid(), name, items: s.entries.map(e => ({ uid: uid(), exId: e.exId, sets: e.type === 'cardio' ? 1 : e.sets.length, target: e.type === 'cardio' ? `${fmt(Math.max(...e.sets.map(z => z.r)) || 15, 1)} Min.` : (e.target || '10–12'), rest: e.rest ?? 60, note: '', type: e.type })) };
+    S.extras.days.push(d); savePl(XP);
+    s.templateId = d.id; s.dayName = name; s.dayId = d.id; DB.put('sessions', s);
+    closeSheet(); renderMain(); toast(`„${name}“ gemerkt`);
+  },
+  'edit-day': t => openDayEdit(t.dataset.day, t.dataset.pl),
+  'it-edit': t => openItemEdit(t.dataset.day, +t.dataset.i, t.dataset.pl || S.planId),
+  'it-del': async t => { const pl = t.dataset.pl || S.planId, d = getDayObj(pl, t.dataset.day), i = +t.dataset.i; const ok = await confirmSheet('Übung entfernen?', `„${esc(itemName(d.items[i]))}“ wird aus ${esc(d.name)} entfernt.`, 'Entfernen', true); if (!ok) return; d.items.splice(i, 1); savePl(pl); refreshSheets(); renderMain(); },
+  'pick-for-day': t => { const day = t.dataset.day, pl = t.dataset.pl || S.planId; openPicker('Übung hinzufügen', id => { addToDay(id, day, pl); refreshSheets(); renderMain(); }); },
+  'day-del': async t => { const pl = t.dataset.pl || S.planId, P = planObj(pl), d = getDayObj(pl, t.dataset.day); const ok = await confirmSheet(pl === XP ? 'Einzeleinheit löschen?' : 'Tag löschen?', `„${esc(d.name)}“ wird gelöscht. Dein Verlauf bleibt erhalten.`, 'Löschen', true); if (!ok) return; P.days = P.days.filter(x => x !== d); savePl(pl); while (sheets.length) closeSheet(); renderMain(); },
+  'day-add': () => { const p = S.plan, l = nextDayLetter(p); p.days.push({ id: l, name: 'Tag ' + l, items: [] }); savePlan(); renderMain(); openDayEdit(l, S.planId); },
+  'add-to-day-pick': t => {
+    const id = t.dataset.ex;
+    const opt = (d, pl) => `<button class="card tap row tday" style="width:100%;text-align:left;background:var(--s3)" data-day="${d.id}" data-pl="${pl}"><div class="day-letter">${pl === XP ? IC.flag.replace('<svg', '<svg style="width:18px;height:18px"') : esc(d.id)}</div><div class="grow"><b>${esc(d.name)}</b><div class="muted small">${d.items.length} Übungen</div></div><span style="color:var(--acc);width:24px">${IC.plus}</span></button>`;
+    const rec = openSheet({ title: 'Wohin hinzufügen?', body: `<div class="label" style="margin-top:0">${esc(S.plan.name)}</div>` + S.plan.days.map(d => opt(d, S.planId)).join('') + (S.extras.days.length ? `<div class="label">Einzeleinheiten</div>` + S.extras.days.map(d => opt(d, XP)).join('') : '') });
+    rec.sh.querySelectorAll('.tday').forEach(b => b.onclick = () => { addToDay(id, b.dataset.day, b.dataset.pl); closeSheet(); renderMain(); });
+  },
+  'plan-paste': () => openPlanPaste(),
+  'set-step': t => { const k = t.dataset.k, v = (S.settings[k] ?? +t.dataset.def) + +t.dataset.d; S.settings[k] = Math.max(+t.dataset.min, Math.min(+t.dataset.max, v)); saveSettings(); refreshSheets(); },
+  'toggle-set': async t => {
+    const k = t.dataset.k, defOn = !['notify'].includes(k), v = !(S.settings[k] ?? defOn);
+    if (k === 'notify' && v) {
+      if (!('Notification' in window)) { toast('Benachrichtigungen werden hier nicht unterstützt.'); return; }
+      const p = await Notification.requestPermission(); if (p !== 'granted') { toast('Benachrichtigungen wurden nicht erlaubt.'); return; }
+    }
+    S.settings[k] = v; saveSettings(); refreshSheets(); if (k === 'wake') { v ? wakeOn() : wakeOff(); }
+    if (k === 'flash' && v) flashScreen();
+  },
+  'cam-timer': t => { if (!cam) return; cam.timer = CAM_T[(CAM_T.indexOf(cam.timer) + 1) % CAM_T.length]; S.settings.camTimer = cam.timer; saveSettings(); t.textContent = camTLabel(); t.classList.toggle('on', !!cam.timer); },
+  'cam-flip': async () => {
+    if (!cam) return;
+    const devs = cam.devs || [];
+    if (devs.length > 2 && devs.every(d => d.deviceId)) {
+      const i = devs.findIndex(d => d.deviceId === cam.devId), n = devs[(i + 1) % devs.length];
+      cam.devId = n.deviceId; cam.facing = /front|user|vorder/i.test(n.label) ? 'user' : 'environment';
+      toast(`Kamera ${((i + 1) % devs.length) + 1} von ${devs.length}${/wide|ultra|weit/i.test(n.label) ? ' · Weitwinkel' : ''}`, 1400);
+    } else { cam.devId = null; cam.facing = cam.facing === 'user' ? 'environment' : 'user'; }
+    startStream();
+  },
+});
 
 </script>
 </body>

@@ -1,6 +1,6 @@
 {
-  "name": "SpotMe",
-  "short_name": "SpotMe",
+  "name": "SPOT.ME",
+  "short_name": "SPOT.ME",
   "description": "Trainingspläne mit Satz-Tracker, Pausentimer, Verlauf, Gewicht und Fortschrittsfotos.",
   "id": "./",
   "start_url": "./",
