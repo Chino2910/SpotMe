@@ -415,6 +415,12 @@ header.top .sub .wm { height: 17px; width: auto; flex: none; }
 .fig.sil .floor { stroke: var(--line); stroke-width: 2; }
 .thumb .fig.sil { padding: 3px; }
 @media (prefers-reduced-motion: reduce) { .flash { animation-duration: .01s; } .cele-wm .wm-dot { animation: none; } }
+/* v3.3 */
+.vpick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.vpick .chip { background: var(--s3); color: var(--tx); height: 32px; padding: 0 12px; font-size: 13px; }
+.vpick .chip.on { background: var(--acc); color: var(--on-acc); }
+.more-btn { width: 34px; height: 40px; flex: none; display: grid; place-items: center; color: var(--mu); font-size: 22px; font-weight: 900; letter-spacing: 1px; border-radius: 10px; }
+.more-btn:active { background: var(--s3); }
 
 </style>
 </head>
@@ -1662,7 +1668,7 @@ function caliPlan() {
 
 /* ===== SpotMe – App ===== */
 'use strict';
-const APP_VERSION = '3.2.0';
+const APP_VERSION = '3.3.0';
 
 /* ---------- Hilfen ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2880,13 +2886,13 @@ function viewTrain() {
 
 /* ---------- Live-Training ---------- */
 function wuEnabled(it, type, ex) { if (type === 'cardio' || ex.cat === 'stretch' || ex.cat === 'cardio') return false; if (it.wu === false) return false; return S.settings.wuOn !== false; }
-function makeEntry(it) {
+function makeEntry(it, idx) {
   const type = typeOf(it), le = lastEntryFor(it.exId), last = le ? le.sets.filter(z => z.done) : null, ex = getEx(it.exId);
   const n = type === 'cardio' ? 1 : Math.max(1, it.sets | 0), defR = parseLow(it.target);
   const sets = Array.from({ length: n }, (_, i) => { const l = last ? (last[i] || last[last.length - 1]) : null; return { w: type === 'reps' && l && l.w ? String(l.w).replace('.', ',') : '', r: l && l.r ? String(l.r) : defR, done: false }; });
   const half = Math.max(type === 'time' ? 5 : 3, Math.round(num(defR) / 2));
   const wu = wuEnabled(it, type, ex) ? { w: '', r: type === 'reps' ? String(S.settings.wuReps || 10) : String(half), done: false, auto: true } : null;
-  return { uid: it.uid || uid(), exId: it.exId, name: itemName(it), type, target: it.target, rest: it.rest | 0, note: it.note || '', sets, last: last ? last.map(s => ({ w: s.w, r: s.r })) : null, hint: progHint(it, type, last, ex), memoLast: le && le.memo ? le.memo : '', memo: '', wu };
+  return { uid: it.uid || uid(), exId: it.exId, name: itemName(it), type, target: it.target, rest: it.rest | 0, note: it.note || '', sets, last: last ? last.map(s => ({ w: s.w, r: s.r })) : null, hint: progHint(it, type, last, ex), memoLast: le && le.memo ? le.memo : '', memo: '', wu, src: typeof idx === 'number' ? idx : null };
 }
 const r25 = x => Math.max(2.5, Math.round(x / 2.5) * 2.5);
 const wuW = e => e.wu.auto ? (num(e.sets[0].w) > 0 ? String(r25(num(e.sets[0].w) * (S.settings.wuPct || 50) / 100)).replace('.', ',') : '') : e.wu.w;
@@ -2925,7 +2931,7 @@ function entryCard(e, ei, cur) {
   }).join('');
   const meta = T === 'cardio' ? withUnit(e.target, 'Min.') : `${e.sets.length} × ${withUnit(e.target, T === 'time' ? 'Sek.' : 'Wdh.')}${e.rest ? ` · ${e.rest} s Pause` : ''}`;
   return `<div class="ex-card ${isCur ? 'current' : ''} ${allDone ? 'done' : ''}" id="ex-${ei}" data-sid="${ei}">
-    <div class="row"><div class="row grow" data-act="ex-info" data-ex="${esc(e.exId)}" style="cursor:pointer;min-width:0">${thumb(ex)}<div class="grow"><div class="ex-title">${esc(e.name)}</div><div class="ex-meta num">${meta}</div></div></div>${DRAG}</div>
+    <div class="row"><div class="row grow" data-act="ex-info" data-ex="${esc(e.exId)}" style="cursor:pointer;min-width:0">${thumb(ex)}<div class="grow"><div class="ex-title">${esc(e.name)}</div><div class="ex-meta num">${meta}</div></div></div><button class="more-btn" data-act="live-edit" data-ei="${ei}" aria-label="Übung bearbeiten">⋯</button>${DRAG}</div>
     ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
     ${lastTxt ? `<div class="last">Letztes Mal: <b class="num">${lastTxt}</b></div>` : ''}
     ${e.memoLast ? `<div class="last">📝 Notiz vom letzten Mal: <i>${esc(e.memoLast)}</i></div>` : ''}
@@ -3045,6 +3051,9 @@ async function handleNotify() {
 /* ---------- Speichern & Feiern ---------- */
 async function saveSession() {
   const a = S.active; if (!a) return;
+  const diff = liveDiff(a);
+  if (diff) { const ch = await askPlanChange(diff); if (!ch) return; if (ch === 'keep') { diff.day.items = diff.items; savePl(diff.pl === XP ? XP : diff.pl); if (diff.pl !== XP) savePlan(); } }
+  if (!S.active) return;
   const prs = [];
   const sess = {
     id: a.id, planId: a.extra ? XP : (a.planId || S.planId), extra: !!a.extra, templateId: a.templateId || null, dayId: a.dayId, dayName: a.dayName, start: a.start, end: Date.now(),
@@ -3432,6 +3441,217 @@ Object.assign(ACT, {
     startStream();
   },
 });
+
+/* ===== SPOT.ME v3.3: Varianten tauschen, Live-Bearbeiten, Plan-Änderungen übernehmen, Backup zusammenführen ===== */
+
+/* ---------- Auswahl-Sheet (Promise) ---------- */
+function chooseSheet(title, html, opts) {
+  return new Promise(res => {
+    let done = false;
+    const rec = openSheet({
+      title, body: `${html}<div style="display:grid;gap:8px;margin-top:14px">${opts.map(o => `<button class="btn block ${o.cls || ''}" data-k="${o.k}">${o.label}</button>`).join('')}</div>`,
+      onClose: () => { if (!done) res(null); }
+    });
+    rec.sh.querySelectorAll('[data-k]').forEach(b => b.onclick = e => { e.stopPropagation(); done = true; closeSheet(); res(b.dataset.k); });
+  });
+}
+
+/* ---------- Varianten ---------- */
+function baseVariants(exId) { const ex = getEx(exId), b = ex.base && getBase(ex.base); return b && b.variants.length > 1 ? b.variants : null; }
+function varPickHTML(exId) {
+  const vs = baseVariants(exId); if (!vs) return '';
+  return `<div class="field"><span>Variante</span><div class="vpick">${vs.map(v => `<button type="button" class="chip ${v.id === exId ? 'on' : ''}" data-vid="${esc(v.id)}">${esc(v.name)}</button>`).join('')}</div></div>`;
+}
+function bindVarPick(root, onPick) {
+  root.querySelectorAll('.vpick [data-vid]').forEach(b => b.onclick = e => {
+    e.stopPropagation(); root.querySelectorAll('.vpick .chip').forEach(c => c.classList.toggle('on', c === b)); onPick(b.dataset.vid);
+  });
+}
+const typeSelHTML = t => `<label class="field"><span>Art</span><select class="inp" id="f-type"><option value="reps" ${t === 'reps' ? 'selected' : ''}>Gewicht × Wiederholungen</option><option value="bw" ${t === 'bw' ? 'selected' : ''}>Nur Wiederholungen</option><option value="time" ${t === 'time' ? 'selected' : ''}>Zeit halten (Sekunden)</option><option value="cardio" ${t === 'cardio' ? 'selected' : ''}>Cardio (Minuten)</option></select></label>`;
+
+/* ---------- Übung im Plan bearbeiten (jetzt mit Variante) ---------- */
+function openItemEdit(dayId, i, pl) {
+  const d = getDayObj(pl, dayId), it = d.items[i], t = typeOf(it);
+  let vid = it.exId;
+  const ex = getEx(it.exId), canWu = ex.cat !== 'stretch' && ex.cat !== 'cardio';
+  const rec = openSheet({
+    title: esc(ex.baseName || ex.name),
+    body: `${varPickHTML(it.exId)}
+      <label class="field"><span>Anzeigename (optional)</span><input class="inp" id="f-label" value="${esc(it.label || '')}" placeholder="${esc(ex.name)}"></label>
+      ${typeSelHTML(t)}
+      <div class="grid2"><label class="field"><span>Sätze</span><div class="stepper"><button data-step="f-sets" data-d="-1">−</button><input id="f-sets" inputmode="numeric" value="${it.sets}"><button data-step="f-sets" data-d="1">+</button></div></label>
+      <label class="field"><span>Pause (Sek.)</span><div class="stepper"><button data-step="f-rest" data-d="-15">−</button><input id="f-rest" inputmode="numeric" value="${it.rest}"><button data-step="f-rest" data-d="15">+</button></div></label></div>
+      <label class="field"><span>Ziel (z. B. 10–12, 45 Sek., 15 Min.)</span><input class="inp" id="f-target" value="${esc(it.target)}"></label>
+      ${canWu ? `<label class="list-row" style="cursor:pointer;padding:10px 0"><div class="grow"><b>Aufwärmsatz</b><div class="tiny muted">1 leichter Satz vor Satz 1</div></div><input type="checkbox" id="f-wu" class="cbx" ${it.wu === false ? '' : 'checked'}></label>` : ''}
+      <label class="field"><span>Hinweis zur Ausführung</span><textarea class="inp" id="f-note">${esc(it.note || '')}</textarea></label>`,
+    foot: `<button class="btn grow" data-act="close-sheet">Abbrechen</button><button class="btn pri grow" id="f-save">Speichern</button>`
+  });
+  const q = id => rec.sh.querySelector(id);
+  bindVarPick(rec.sh, v => {
+    const oldDef = getEx(vid).type || 'reps', nv = getEx(v);
+    if (q('#f-type').value === oldDef) q('#f-type').value = nv.type || 'reps';
+    q('#f-label').placeholder = nv.name; vid = v;
+  });
+  q('#f-save').onclick = () => {
+    const g = id => q(id).value;
+    if (vid !== it.exId) { it.exId = vid; if (g('#f-label').trim() === (it.label || '')) q('#f-label').value = ''; }
+    it.label = g('#f-label').trim() || undefined; it.type = g('#f-type'); it.sets = Math.max(1, Math.min(12, parseInt(g('#f-sets')) || 1));
+    it.rest = Math.max(0, Math.min(900, parseInt(g('#f-rest')) || 0)); it.target = g('#f-target').trim() || '10'; it.note = g('#f-note').trim();
+    const wb = q('#f-wu'); if (wb) { if (wb.checked) delete it.wu; else it.wu = false; }
+    savePl(pl); closeSheet(); refreshSheets(); renderMain(); toast('Gespeichert');
+  };
+}
+
+/* ---------- Live: Übung bearbeiten / entfernen ---------- */
+function retypeEntry(e, T) {
+  if (e.type === T) return;
+  const old = e.type; e.type = T;
+  if (T === 'cardio') { e.sets = [Object.assign({}, e.sets[0], { r: parseLow(e.target) || '15', w: '' })]; e.wu = null; return; }
+  if (old === 'cardio') { const r = parseLow(e.target); e.sets = Array.from({ length: 2 }, () => ({ w: '', r, done: false })); }
+  e.sets.forEach(s => { if (T !== 'reps') s.w = ''; if (!s.done && (T === 'time') !== (old === 'time')) s.r = parseLow(e.target); });
+  const ex = getEx(e.exId);
+  if (wuEnabled({ exId: e.exId }, T, ex)) {
+    if (!e.wu) e.wu = { w: '', r: '', done: false, auto: true };
+    if (!e.wu.done) { e.wu.r = T === 'reps' ? String(S.settings.wuReps || 10) : String(Math.max(T === 'time' ? 5 : 3, Math.round(num(parseLow(e.target)) / 2))); e.wu.w = ''; e.wu.auto = true; }
+  } else e.wu = null;
+  e.hint = progHint({ exId: e.exId, target: e.target, type: T }, T, e.last, ex);
+}
+function revariantEntry(e, vid) {
+  if (e.exId === vid) return;
+  const anyDone = e.sets.some(s => s.done) || (e.wu && e.wu.done);
+  const fresh = makeEntry({ uid: e.uid, exId: vid, sets: e.sets.length, target: e.target, rest: e.rest, type: e.type, note: e.note });
+  Object.assign(e, { exId: vid, name: fresh.name, last: fresh.last, hint: fresh.hint, memoLast: fresh.memoLast });
+  if (!anyDone) { e.sets = fresh.sets; if (e.wu && fresh.wu) e.wu = fresh.wu; }
+}
+function openLiveEdit(ei) {
+  const a = S.active, e = a && a.entries[ei]; if (!e) return;
+  let vid = e.exId;
+  const rec = openSheet({
+    title: esc(getEx(e.exId).baseName || e.name),
+    body: `${varPickHTML(e.exId)}
+      ${typeSelHTML(e.type)}
+      <div class="grid2"><label class="field"><span>Pause (Sek.)</span><div class="stepper"><button data-step="f-rest" data-d="-15">−</button><input id="f-rest" inputmode="numeric" value="${e.rest | 0}"><button data-step="f-rest" data-d="15">+</button></div></label>
+      <label class="field"><span>Ziel</span><input class="inp" id="f-target" value="${esc(e.target || '')}"></label></div>
+      <p class="tiny muted" style="margin:2px 2px 0">Sätze fügst du direkt an der Übung mit „+ Satz“ / „− Satz“ hinzu. Ob die Änderungen dauerhaft in den Plan gehen, fragt die App beim Speichern.</p>
+      <button class="btn ghost danger block" style="margin-top:16px" id="f-del">${IC.trash} Übung aus diesem Training entfernen</button>`,
+    foot: `<button class="btn grow" data-act="close-sheet">Abbrechen</button><button class="btn pri grow" id="f-save">Übernehmen</button>`
+  });
+  const q = id => rec.sh.querySelector(id);
+  bindVarPick(rec.sh, v => { const oldDef = getEx(vid).type || 'reps'; if (q('#f-type').value === oldDef) q('#f-type').value = getEx(v).type || 'reps'; vid = v; });
+  q('#f-save').onclick = async ev => {
+    ev.stopPropagation();
+    const T = q('#f-type').value, done = e.sets.some(s => s.done);
+    if (T !== e.type && done && !(await confirmSheet('Art ändern?', 'Es sind schon Sätze abgehakt. Die Werte werden an die neue Art angepasst.', 'Ändern'))) return;
+    e.target = q('#f-target').value.trim() || e.target; e.rest = Math.max(0, Math.min(900, parseInt(q('#f-rest').value) || 0));
+    if (vid !== e.exId) revariantEntry(e, vid);
+    retypeEntry(e, T);
+    if (a.rest && a.rest.ei === ei && a.rest.kind !== 'rest') stopTimer();
+    saveActive(true); closeSheet(); renderMain(); toast('Übernommen');
+  };
+  q('#f-del').onclick = async ev => {
+    ev.stopPropagation();
+    const ok = await confirmSheet('Übung entfernen?', `„${esc(e.name)}“ wird aus diesem Training entfernt.`, 'Entfernen', true); if (!ok) return;
+    if (a.rest) { if (a.rest.ei === ei) stopTimer(); else if (a.rest.ei > ei) a.rest.ei--; }
+    a.entries.splice(ei, 1); saveActive(true);
+    while (sheets.length) closeSheet(); renderMain(); toast('Übung entfernt');
+  };
+}
+
+/* ---------- Beim Speichern: Änderungen gegenüber dem Plan ---------- */
+function liveDiff(a) {
+  if (a.extra && !a.templateId) return null;
+  const pl = a.extra ? XP : (a.planId || S.planId);
+  const P = pl === XP ? S.extras : S.plans.find(p => p.id === pl); if (!P) return null;
+  const day = (P.days || []).find(x => x.id === a.dayId); if (!day) return null;
+  const used = new Set();
+  const match = e => {
+    let i = day.items.findIndex((it, k) => !used.has(k) && it.uid && it.uid === e.uid);
+    if (i < 0 && e.src != null && day.items[e.src] && !used.has(e.src)) i = e.src;
+    if (i < 0) i = day.items.findIndex((it, k) => !used.has(k) && it.exId === e.exId);
+    if (i >= 0) used.add(i); return i;
+  };
+  const idx = a.entries.map(match);
+  const items = a.entries.map((e, k) => {
+    const o = idx[k] >= 0 ? day.items[idx[k]] : null;
+    const it = o ? Object.assign({}, o) : { uid: e.uid || uid(), note: e.note || '' };
+    if (o && o.exId !== e.exId) delete it.label;
+    return Object.assign(it, { exId: e.exId, type: e.type, sets: e.type === 'cardio' ? 1 : e.sets.length, rest: e.rest | 0, target: e.target });
+  });
+  const sig = it => JSON.stringify([it.exId, typeOf(it), typeOf(it) === 'cardio' ? 1 : (it.sets | 0), it.rest | 0, String(it.target)]);
+  const ch = [];
+  const removed = day.items.filter((_, k) => !used.has(k));
+  const added = a.entries.filter((_, k) => idx[k] < 0);
+  removed.forEach(it => ch.push(`− ${itemName(it)}`));
+  added.forEach(e => ch.push(`+ ${e.name}`));
+  a.entries.forEach((e, k) => {
+    if (idx[k] < 0) return; const o = day.items[idx[k]], n = items[k];
+    if (sig(o) === sig(n)) return;
+    const parts = [];
+    if (o.exId !== n.exId) parts.push(`→ ${getEx(n.exId).varName || getEx(n.exId).name}`);
+    if (typeOf(o) !== n.type) parts.push({ reps: 'kg × Wdh.', bw: 'nur Wdh.', time: 'Zeit', cardio: 'Cardio' }[n.type]);
+    if ((typeOf(o) === 'cardio' ? 1 : o.sets) !== n.sets) parts.push(`${n.sets} Sätze`);
+    if ((o.rest | 0) !== n.rest) parts.push(`${n.rest} s Pause`);
+    if (String(o.target) !== String(n.target)) parts.push(`Ziel ${n.target}`);
+    ch.push(`✎ ${itemName(o)}: ${parts.join(', ')}`);
+  });
+  const kept = idx.filter(i => i >= 0);
+  if (kept.some((v, k) => k && v < kept[k - 1])) ch.push('↕ Reihenfolge geändert');
+  if (!ch.length) return null;
+  return { pl, day, items, ch };
+}
+async function askPlanChange(diff) {
+  const html = `<p class="muted" style="margin:0 0 10px">Du hast heute etwas gegenüber „${esc(diff.day.name)}“ geändert:</p>
+    <div class="card" style="background:var(--s2);padding:10px 14px">${diff.ch.map(c => `<div class="small" style="padding:3px 0">${esc(c)}</div>`).join('')}</div>`;
+  return chooseSheet('Änderungen übernehmen?', html, [
+    { k: 'keep', label: `Dauerhaft in ${esc(diff.day.name)} übernehmen`, cls: 'pri' },
+    { k: 'once', label: 'Nur dieses Mal' }
+  ]);
+}
+
+/* ---------- Nächster Tag: läuft A → B → C weiter, auch nach Planwechsel ---------- */
+function nextDayId() {
+  const days = S.plan.days; if (!days.length) return null;
+  const real = S.sessions.filter(s => s.planId !== XP && !s.extra).sort((a, b) => b.start - a.start);
+  const own = real.find(s => (s.planId || 'p1') === S.planId), last = own || real[0];
+  if (!last) return days[0].id;
+  let i = days.findIndex(d => d.id === last.dayId);
+  if (i < 0) i = days.findIndex(d => d.name === last.dayName);
+  return i < 0 ? days[0].id : days[(i + 1) % days.length].id;
+}
+
+/* ---------- Backup: zusammenführen oder ersetzen ---------- */
+async function importData(file) {
+  let data;
+  try { data = JSON.parse(await file.text()); if (data.app !== 'satz-fuer-satz' && data.app !== 'spotme') throw 0; }
+  catch (e) { toast('Diese Datei ist kein gültiges Backup.'); return; }
+  const have = new Set(S.sessions.map(s => s.id)), newS = (data.sessions || []).filter(s => !have.has(s.id));
+  const html = `<p class="muted" style="margin:0 0 8px">Backup vom <b>${dDate(data.exportedAt)}</b> mit ${(data.sessions || []).length} Trainings, davon <b>${newS.length} neu</b> für dieses Gerät.</p>
+    <p class="small muted" style="margin:0"><b style="color:var(--tx)">Zusammenführen</b> ergänzt nur, was fehlt. Nichts auf dem Handy wird gelöscht.<br><b style="color:var(--tx)">Ersetzen</b> löscht alle aktuellen Daten und spielt das Backup ein.</p>`;
+  const k = await chooseSheet('Backup einspielen', html, [{ k: 'merge', label: 'Zusammenführen (empfohlen)', cls: 'pri' }, { k: 'replace', label: 'Alles ersetzen', cls: 'danger' }]);
+  if (!k) return;
+  try {
+    if (k === 'replace') {
+      const ok = await confirmSheet('Wirklich ersetzen?', `Alle aktuellen Trainings, Gewichte und Fotos auf diesem Gerät werden gelöscht.`, 'Ersetzen', true); if (!ok) return;
+      for (const s of ['sessions', 'weights', 'photos']) await DB.clear(s);
+      for (const s of data.sessions || []) await DB.put('sessions', s);
+      for (const w of data.weights || []) await DB.put('weights', w);
+      for (const p of data.photos || []) await DB.put('photos', { id: p.id, week: p.week, kind: p.kind, date: p.date, blob: await b64ToBlob(p.data) });
+      await DB.set('plans', data.plans || [{ id: 'p1', name: 'Ganzkörper 3 Tage', days: data.plan.days }, caliPlan()]); await DB.set('planId', data.planId || 'p1'); await DB.set('settings', Object.assign({}, DEF_SETTINGS, data.settings)); await DB.set('custom', data.custom || []); await DB.set('extras', data.extras || null); await DB.set('active', null);
+      toast('Backup eingespielt'); setTimeout(() => location.reload(), 700); return;
+    }
+    for (const s of newS) await DB.put('sessions', s);
+    const wIds = new Set(S.weights.map(w => w.id)), wDates = new Set(S.weights.map(w => w.date)); let nw = 0;
+    for (const w of data.weights || []) if (!wIds.has(w.id) && !wDates.has(w.date)) { await DB.put('weights', w); nw++; }
+    const pKey = new Set(S.photos.map(p => p.week + '|' + p.kind)), pIds = new Set(S.photos.map(p => p.id)); let np = 0;
+    for (const p of data.photos || []) if (!pIds.has(p.id) && !pKey.has(p.week + '|' + p.kind)) { await DB.put('photos', { id: p.id, week: p.week, kind: p.kind, date: p.date, blob: await b64ToBlob(p.data) }); np++; }
+    const plIds = new Set(S.plans.map(p => p.id)); (data.plans || []).forEach(p => { if (!plIds.has(p.id)) S.plans.push(p); }); await DB.set('plans', S.plans);
+    const cIds = new Set(S.custom.map(c => c.id)); (data.custom || []).forEach(c => { if (!cIds.has(c.id)) S.custom.push(c); }); await DB.set('custom', S.custom);
+    if (data.extras && data.extras.days) { const xIds = new Set(S.extras.days.map(d => d.id)); data.extras.days.forEach(d => { if (!xIds.has(d.id)) S.extras.days.push(d); }); await DB.set('extras', S.extras); }
+    toast(`Zusammengeführt: ${newS.length} Trainings, ${nw} Gewichte, ${np} Fotos ergänzt`, 3500); setTimeout(() => location.reload(), 1800);
+  } catch (e) { toast('Beim Einspielen ist ein Fehler aufgetreten.'); }
+}
+
+Object.assign(ACT, { 'live-edit': t => openLiveEdit(+t.dataset.ei) });
 
 </script>
 </body>
