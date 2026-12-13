@@ -1167,30 +1167,30 @@ function defaultPlan() {
     days: [
       { id: 'A', name: 'Tag A', items: [
         run(),
-        it('latpull', 2, '10–12', 90),
-        it('goblet', 2, '10–12', 90),
-        it('bench', 2, '10–12', 90),
-        it('pushdown_rope', 2, '12–15', 60),
-        it('legcurl_lying', 2, '10–12', 60),
+        it('latpull', 3, '10–12', 90),
+        it('goblet', 3, '10–12', 90),
+        it('bench', 3, '10–12', 90),
+        it('pushdown_rope', 3, '12–15', 60),
+        it('legcurl_lying', 3, '10–12', 60),
         run(),
       ] },
       { id: 'B', name: 'Tag B', items: [
         run(),
-        it('seatedrow', 2, '10–12', 90),
-        it('ohp_db_seated', 2, '10–12', 90),
-        it('legpress', 2, '10–12', 90),
-        it('preacher_machine', 2, '10–12', 60),
+        it('seatedrow', 3, '10–12', 90),
+        it('ohp_db_seated', 3, '10–12', 90),
+        it('legpress', 3, '10–12', 90),
+        it('preacher_machine', 3, '10–12', 60),
         it('crunch_machine', 3, '10–12', 60, 'reps', { wu: false }),
         run(),
       ] },
       { id: 'C', name: 'Tag C', items: [
         run(),
-        it('incline_bb', 2, '10–12', 90),
-        it('latpull', 2, '10–12', 90),
-        it('dips_assist', 2, '8', 60, 'assist'),
-        it('deadlift', 2, '6–8', 120, 'reps', { note: 'Bauch fest, oben nur gerade stehen, nicht nach hinten lehnen' }),
-        it('lateral_cable', 2, '12–15', 60),
-        it('legraise_hang', 2, '10–12', 60, 'bw'),
+        it('incline_bb', 3, '10–12', 90),
+        it('latpull', 3, '10–12', 90),
+        it('dips_assist', 3, '8', 60, 'assist'),
+        it('deadlift', 3, '6–8', 120, 'reps', { note: 'Bauch fest, oben nur gerade stehen, nicht nach hinten lehnen' }),
+        it('lateral_cable', 3, '12–15', 60),
+        it('legraise_hang', 3, '10–12', 60, 'bw'),
         run(),
       ] },
     ]
@@ -1709,7 +1709,7 @@ function caliPlan() {
 
 /* ===== SpotMe – App ===== */
 'use strict';
-const APP_VERSION = '3.4.0';
+const APP_VERSION = '3.5.0';
 
 /* ---------- Hilfen ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2896,6 +2896,7 @@ function itemLine(it) {
   if (t === 'cardio') return withUnit(it.target, 'Min.');
   if (t === 'time') return `${it.sets} × ${withUnit(it.target, 'Sek.')}${pause}`;
   if (t === 'bw') return `${it.sets} × ${withUnit(it.target, 'Wdh.')}${pause}`;
+  if (isW(t) && stdApplies(it)) return `${it.sets} × ${withUnit(it.target, 'Wdh.')} × ${t === 'assist' ? 'Hilfe ' : ''}${fmt(num(it.w), 2)} kg${pause}`;
   if (t === 'assist') { const l = lastSetsFor(it.exId); let kg = 'Hilfe – kg'; if (l && l.length) { const w = Math.min(...l.map(s => num(s.w))), h = progHint(it, t, l, getEx(it.exId)); kg = h && h.kind === 'kg' ? `Hilfe ${fmt(h.w, 2)} kg ↓` : `Hilfe ${fmt(w, 2)} kg`; } return `${it.sets} × ${withUnit(it.target, 'Wdh.')} × ${kg}${pause}`; }
   const l = lastSetsFor(it.exId); let kg = '– kg';
   if (l && l.length) { const w = Math.max(...l.map(s => num(s.w))), h = progHint(it, t, l, getEx(it.exId)); kg = h && h.kind === 'kg' ? `${fmt(h.w, 2)} kg ↑` : w > 0 ? `${fmt(w, 2)} kg` : '– kg'; }
@@ -2941,10 +2942,11 @@ function wuEnabled(it, type, ex) { if (type === 'cardio' || ex.cat === 'stretch'
 function makeEntry(it, idx) {
   const type = typeOf(it), le = lastEntryFor(it.exId), last = le ? le.sets.filter(z => z.done) : null, ex = getEx(it.exId);
   const n = type === 'cardio' ? 1 : Math.max(1, it.sets | 0), defR = parseLow(it.target);
-  const sets = Array.from({ length: n }, (_, i) => { const l = last ? (last[i] || last[last.length - 1]) : null; return { w: isW(type) && l && l.w != null && l.w !== '' && (l.w || type === 'assist') ? String(l.w).replace('.', ',') : '', r: l && l.r ? String(l.r) : defR, done: false }; });
+  const useStd = isW(type) && it.w != null && it.w !== '' && (!last || !last.length || (it.wAt || 0) > lastStartFor(it.exId));
+  const sets = Array.from({ length: n }, (_, i) => { const l = last ? (last[i] || last[last.length - 1]) : null; if (useStd) return { w: String(it.w).replace('.', ','), r: l && l.r ? String(l.r) : defR, done: false }; return { w: isW(type) && l && l.w != null && l.w !== '' && (l.w || type === 'assist') ? String(l.w).replace('.', ',') : '', r: l && l.r ? String(l.r) : defR, done: false }; });
   const half = Math.max(type === 'time' ? 5 : 3, Math.round(num(defR) / 2));
   const wu = wuEnabled(it, type, ex) ? { w: '', r: isW(type) ? String(S.settings.wuReps || 10) : String(half), done: false, auto: true } : null;
-  return { uid: it.uid || uid(), exId: it.exId, name: itemName(it), type, target: it.target, rest: it.rest | 0, note: it.note || '', sets, last: last ? last.map(s => ({ w: s.w, r: s.r })) : null, hint: progHint(it, type, last, ex), memoLast: le && le.memo ? le.memo : '', memo: '', wu, src: typeof idx === 'number' ? idx : null };
+  return { uid: it.uid || uid(), exId: it.exId, name: itemName(it), type, target: it.target, rest: it.rest | 0, note: it.note || '', sets, last: last ? last.map(s => ({ w: s.w, r: s.r })) : null, hint: useStd ? null : progHint(it, type, last, ex), memoLast: le && le.memo ? le.memo : '', memo: '', wu, src: typeof idx === 'number' ? idx : null };
 }
 const r25 = x => Math.max(2.5, Math.round(x / 2.5) * 2.5);
 const wuW = e => e.wu.auto ? (num(e.sets[0].w) > 0 ? String(e.type === 'assist' ? r25(num(e.sets[0].w) * (2 - (S.settings.wuPct || 50) / 100)) : r25(num(e.sets[0].w) * (S.settings.wuPct || 50) / 100)).replace('.', ',') : '') : e.wu.w;
@@ -3107,9 +3109,10 @@ async function saveSession() {
   const diff = liveDiff(a);
   if (diff) { const ch = await askPlanChange(diff); if (!ch) return; if (ch === 'keep') { diff.day.items = diff.items; savePl(diff.pl === XP ? XP : diff.pl); if (diff.pl !== XP) savePlan(); } }
   if (!S.active) return;
+  S.sessions = S.sessions.filter(x => x.id !== a.id);
   const prs = [];
   const sess = {
-    id: a.id, planId: a.extra ? XP : (a.planId || S.planId), extra: !!a.extra, templateId: a.templateId || null, dayId: a.dayId, dayName: a.dayName, start: a.backdate || a.start, end: a.backdate ? a.backdate + Math.max(20, estMinutesA(a)) * 60000 : Date.now(), late: a.backdate ? 1 : undefined,
+    id: a.id, planId: a.extra ? XP : (a.planId || S.planId), extra: !!a.extra, templateId: a.templateId || null, dayId: a.dayId, dayName: a.dayName, start: a.backdate || a.start, end: a.keepEnd ? a.keepEnd : a.backdate ? a.backdate + Math.max(20, estMinutesA(a)) * 60000 : Date.now(), late: a.keepEnd ? a.origLate : a.backdate ? 1 : undefined,
     entries: a.entries.map(e => ({ exId: e.exId, name: e.name, type: e.type, target: e.target, rest: e.rest, memo: (e.memo || '').trim(), wu: e.wu && e.wu.done ? { w: num(e.wu.w), r: num(e.wu.r) } : null, sets: e.sets.map(s => ({ w: num(s.w), r: num(s.r), done: !!s.done })) }))
   };
   sess.entries.forEach(e => {
@@ -3131,7 +3134,7 @@ async function saveSession() {
   stopTimer(); S.active = null; saveActive(true); wakeOff();
   while (sheets.length) closeSheet();
   render(); const mm = $('main'); if (mm) mm.scrollTop = 0;
-  celebrate(sess, prs);
+  if (a.keepEnd) toast('Änderungen gespeichert'); else celebrate(sess, prs);
 }
 function celebrate(sess, prs) {
   const sets = sess.entries.reduce((n, e) => n + e.sets.filter(s => s.done).length, 0), vol = sessionVolume(sess), mins = Math.round((sess.end - sess.start) / 60000);
@@ -3535,17 +3538,21 @@ function openItemEdit(dayId, i, pl) {
   const ex = getEx(it.exId), canWu = ex.cat !== 'stretch' && ex.cat !== 'cardio';
   const rec = openSheet({
     title: esc(ex.baseName || ex.name),
-    body: `${varPickHTML(it.exId)}
+    body: `<button class="btn block" id="f-repl" style="margin-bottom:12px">${IC.swap || '⇄'} Übung ersetzen</button>${varPickHTML(it.exId)}
       <label class="field"><span>Anzeigename (optional)</span><input class="inp" id="f-label" value="${esc(it.label || '')}" placeholder="${esc(ex.name)}"></label>
       ${typeSelHTML(t)}
       <div class="grid2"><label class="field"><span>Sätze</span><div class="stepper"><button data-step="f-sets" data-d="-1">−</button><input id="f-sets" inputmode="numeric" value="${it.sets}"><button data-step="f-sets" data-d="1">+</button></div></label>
       <label class="field"><span>Pause (Sek.)</span><div class="stepper"><button data-step="f-rest" data-d="-15">−</button><input id="f-rest" inputmode="numeric" value="${it.rest}"><button data-step="f-rest" data-d="15">+</button></div></label></div>
       <label class="field"><span>Ziel (z. B. 10–12, 45 Sek., 15 Min.)</span><input class="inp" id="f-target" value="${esc(it.target)}"></label>
+      <label class="field" id="f-wbox" style="${isW(t) ? '' : 'display:none'}"><span id="f-wlab">${t === 'assist' ? 'Hilfsgewicht (kg)' : 'Gewicht (kg)'}</span><input class="inp" id="f-w" inputmode="decimal" placeholder="z. B. 40" value="${it.w != null ? esc(String(it.w).replace('.', ',')) : ''}"><span class="tiny muted" style="display:block;margin-top:4px">Wird vorausgefüllt, wenn du die Übung noch nie gemacht hast oder den Wert nach dem letzten Training änderst. Sonst gilt „Letztes Mal“.</span></label>
       ${canWu ? `<label class="list-row" style="cursor:pointer;padding:10px 0"><div class="grow"><b>Aufwärmsatz</b><div class="tiny muted">1 leichter Satz vor Satz 1</div></div><input type="checkbox" id="f-wu" class="cbx" ${it.wu === false || (isAbsEx(ex) && it.wu !== true) ? '' : 'checked'}></label>` : ''}
       <label class="field"><span>Hinweis zur Ausführung</span><textarea class="inp" id="f-note">${esc(it.note || '')}</textarea></label>`,
     foot: `<button class="btn grow" data-act="close-sheet">Abbrechen</button><button class="btn pri grow" id="f-save">Speichern</button>`
   });
   const q = id => rec.sh.querySelector(id);
+  const syncW = () => { const T = q('#f-type').value; q('#f-wbox').style.display = isW(T) ? '' : 'none'; q('#f-wlab').textContent = T === 'assist' ? 'Hilfsgewicht (kg)' : 'Gewicht (kg)'; };
+  q('#f-type').onchange = syncW;
+  q('#f-repl').onclick = e => { e.stopPropagation(); closeSheet(); openPicker('Übung ersetzen', nid => { replaceItem(it, nid); savePl(pl); refreshSheets(); renderMain(); toast(`Ersetzt durch ${getEx(nid).name}`); }); };
   bindVarPick(rec.sh, v => {
     const oldDef = getEx(vid).type || 'reps', nv = getEx(v);
     if (q('#f-type').value === oldDef) q('#f-type').value = nv.type || 'reps';
@@ -3553,7 +3560,9 @@ function openItemEdit(dayId, i, pl) {
   });
   q('#f-save').onclick = () => {
     const g = id => q(id).value;
-    if (vid !== it.exId) { it.exId = vid; if (g('#f-label').trim() === (it.label || '')) q('#f-label').value = ''; }
+    if (vid !== it.exId) { it.exId = vid; delete it.w; delete it.wAt; q('#f-w').value = ''; if (g('#f-label').trim() === (it.label || '')) q('#f-label').value = ''; }
+    const wv = g('#f-w').trim().replace(',', '.'), wn = wv === '' ? null : Math.max(0, parseFloat(wv));
+    if (wn == null || isNaN(wn)) { delete it.w; delete it.wAt; } else if (num(it.w) !== wn || it.w == null) { it.w = wn; it.wAt = Date.now(); }
     it.label = g('#f-label').trim() || undefined; it.type = g('#f-type'); it.sets = Math.max(1, Math.min(12, parseInt(g('#f-sets')) || 1));
     it.rest = Math.max(0, Math.min(900, parseInt(g('#f-rest')) || 0)); it.target = g('#f-target').trim() || '10'; it.note = g('#f-note').trim();
     const wb = q('#f-wu'); if (wb) it.wu = !!wb.checked;
@@ -3592,7 +3601,8 @@ function openLiveEdit(ei) {
       <div class="grid2"><label class="field"><span>Pause (Sek.)</span><div class="stepper"><button data-step="f-rest" data-d="-15">−</button><input id="f-rest" inputmode="numeric" value="${e.rest | 0}"><button data-step="f-rest" data-d="15">+</button></div></label>
       <label class="field"><span>Ziel</span><input class="inp" id="f-target" value="${esc(e.target || '')}"></label></div>
       <p class="tiny muted" style="margin:2px 2px 0">Sätze fügst du direkt an der Übung mit „+ Satz“ / „− Satz“ hinzu. Ob die Änderungen dauerhaft in den Plan gehen, fragt die App beim Speichern.</p>
-      <button class="btn ghost danger block" style="margin-top:16px" id="f-del">${IC.trash} Übung aus diesem Training entfernen</button>`,
+      <button class="btn block" style="margin-top:16px" id="f-repl">⇄ Übung ersetzen</button>
+      <button class="btn ghost danger block" style="margin-top:8px" id="f-del">${IC.trash} Übung aus diesem Training entfernen</button>`,
     foot: `<button class="btn grow" data-act="close-sheet">Abbrechen</button><button class="btn pri grow" id="f-save">Übernehmen</button>`
   });
   const q = id => rec.sh.querySelector(id);
@@ -3607,6 +3617,7 @@ function openLiveEdit(ei) {
     if (a.rest && a.rest.ei === ei && a.rest.kind !== 'rest') stopTimer();
     saveActive(true); closeSheet(); renderMain(); toast('Übernommen');
   };
+  q('#f-repl').onclick = ev => { ev.stopPropagation(); closeSheet(); openPicker('Übung ersetzen', nid => { replaceEntry(ei, nid); renderMain(); toast(`Ersetzt durch ${getEx(nid).name}`); }); };
   q('#f-del').onclick = async ev => {
     ev.stopPropagation();
     const ok = await confirmSheet('Übung entfernen?', `„${esc(e.name)}“ wird aus diesem Training entfernt.`, 'Entfernen', true); if (!ok) return;
@@ -3618,6 +3629,7 @@ function openLiveEdit(ei) {
 
 /* ---------- Beim Speichern: Änderungen gegenüber dem Plan ---------- */
 function liveDiff(a) {
+  if (a.noDiff) return null;
   if (a.extra && !a.templateId) return null;
   const pl = a.extra ? XP : (a.planId || S.planId);
   const P = pl === XP ? S.extras : S.plans.find(p => p.id === pl); if (!P) return null;
@@ -3831,7 +3843,7 @@ function openDay(k) {
   const p = S.cal[k];
   openSheet({
     title: new Date(kTs(k)).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }),
-    body: `${ss.map(s => `<div class="card tap row" data-act="hist-open" data-id="${s.id}" style="padding:12px 14px;background:var(--s2)"><div class="wdot ${s.planId === OTHER ? 'o' : 's'}" style="margin:0">${esc(sessMark(s))}</div><div class="grow"><b>${esc(s.dayName)}</b><div class="muted small">${sessSub(s)}</div></div><span class="muted" style="width:20px">${IC.right}</span></div>`).join('')}
+    body: `${ss.map(s => `<div class="card tap row" data-act="hist-open" data-id="${s.id}" style="padding:12px 14px;background:var(--s2)"><div class="wdot ${s.planId === OTHER ? 'o' : 's'}" style="margin:0">${esc(sessMark(s))}</div><div class="grow"><b>${esc(s.dayName)}</b><div class="muted small">${sessSub(s)}</div></div><span class="muted" style="width:20px">${IC.right}</span></div>${s.planId === OTHER ? '' : s.quick ? `<button class="btn sm pri block" data-act="cal-fill" data-id="${s.id}" style="margin:-4px 0 12px">${IC.edit} Werte eintragen</button>` : `<button class="btn sm block" data-act="cal-edit" data-id="${s.id}" style="margin:-4px 0 12px">${IC.edit} Werte bearbeiten</button>`}`).join('')}
       ${p && p.kind !== 'rest' ? `<div class="tiny muted" style="margin:4px 2px 10px">Geplant war: ${esc(planName(p))}</div>` : ''}
       <button class="btn block" data-act="log-more" data-k="${k}" style="margin-top:6px">${IC.plus} Weitere Aktivität nachtragen</button>`
   });
@@ -3884,8 +3896,8 @@ async function logOther(k) {
 }
 async function logDay(k, kind, id) {
   const pl = kind === 'extra' ? XP : S.planId, d = getDayObj(pl, id); if (!d) return;
-  const ch = await chooseSheet(`${esc(d.name)} · ${kLabel(k)}`, `<p style="margin:0">Möchtest du deine Trainingswerte auch eintragen?</p><p class="muted small" style="margin:6px 0 0">Mit Werten zählen sie für „Letztes Mal“ und den Steigerungs-Tipp. Ohne Werte wird nur eingetragen, dass du trainiert hast.</p>`,
-    [{ k: 'yes', label: 'Ja, Werte eintragen', cls: 'pri' }, { k: 'no', label: 'Nein, nur eintragen' }]);
+  const ch = await chooseSheet(`Nachtragen · ${kLabel(k)}`, `<p style="margin:0;font-size:16px">Wie möchtest du <b>${esc(d.name)}</b> eintragen?</p><p class="muted small" style="margin:6px 0 0">Mit Werten zählen sie für „Letztes Mal“ und den Steigerungs-Tipp.</p>`,
+    [{ k: 'yes', label: 'Mit Kilo und Wiederholungen', cls: 'pri' }, { k: 'no', label: 'Nur als erledigt markieren' }]);
   if (!ch) return;
   const start = kTs(k, 12);
   if (ch === 'no') {
@@ -3928,6 +3940,71 @@ Object.assign(ACT, {
   },
   'plan-other': async t => { const k = t.dataset.k; const r = await askText('Sonstiges planen', 'z. B. Laufen, Fußball'); if (!r) return; S.cal[k] = { kind: 'other', text: r.text + (r.min ? ` (${r.min} Min.)` : '') }; saveCal(); while (sheets.length) closeSheet(); renderMain(); toast('Geplant'); },
   'plan-del': t => { delete S.cal[t.dataset.k]; saveCal(); while (sheets.length) closeSheet(); renderMain(); toast('Planung entfernt'); }
+});
+
+/* ===== SPOT.ME v3.5: Standard-kg, Übung ersetzen, Werte im Kalender nachtragen ===== */
+
+/* ---------- Standard-kg ---------- */
+function lastStartFor(exId) {
+  let t = 0;
+  S.sessions.forEach(s => { if (s.start > t && s.entries.some(e => e.exId === exId && e.sets.some(z => z.done))) t = s.start; });
+  return t;
+}
+function stdApplies(it) {
+  if (it.w == null || it.w === '') return false;
+  const l = lastSetsFor(it.exId);
+  return !l || !l.length || (it.wAt || 0) > lastStartFor(it.exId);
+}
+
+/* ---------- Übung ersetzen ---------- */
+const DEF_TARGET = { reps: '10–12', assist: '8–10', bw: '10', time: '30', cardio: '10' };
+function replaceItem(it, nid) {
+  if (!nid || nid === it.exId) return;
+  const oldT = typeOf(it), nt = getEx(nid).type || 'reps';
+  it.exId = nid;
+  delete it.label; delete it.w; delete it.wAt; it.note = '';
+  if (oldT !== nt) { it.type = nt; it.target = DEF_TARGET[nt] || '10'; if (nt === 'cardio') it.sets = 1; else if ((it.sets | 0) < 1 || oldT === 'cardio') it.sets = 3; }
+  else it.type = nt;
+}
+function replaceEntry(ei, nid) {
+  const a = S.active, e = a && a.entries[ei]; if (!e || !nid || nid === e.exId) return;
+  const oldT = e.type, nt = getEx(nid).type || 'reps', same = oldT === nt;
+  const it = { uid: e.uid, exId: nid, type: nt, sets: nt === 'cardio' ? 1 : (oldT === 'cardio' ? 3 : e.sets.length), target: same ? e.target : (DEF_TARGET[nt] || '10'), rest: e.rest, note: '' };
+  const fresh = makeEntry(it);
+  fresh.src = e.src;
+  if (a.rest && a.rest.ei === ei) stopTimer();
+  a.entries[ei] = fresh;
+  saveActive(true);
+}
+
+/* ---------- Werte im Kalender nachtragen / bearbeiten ---------- */
+function calFill(id) {
+  const s = S.sessions.find(x => x.id === id); if (!s) return;
+  if (S.active) { toast('Es läuft gerade ein Training. Schließ es zuerst ab.'); return; }
+  const pl = s.planId === XP ? XP : s.planId, d = getDayObj(pl, s.dayId);
+  if (!d || !d.items.length) { toast('Diesen Trainingstag gibt es im Plan nicht mehr.'); return; }
+  S.active = { id: s.id, planId: pl, extra: pl === XP, templateId: s.templateId || null, dayId: s.dayId, dayName: s.dayName, start: Date.now(), backdate: s.start, entries: d.items.map(makeEntry), rest: null, noDiff: true };
+  saveActive(true); S.tab = 'train'; while (sheets.length) closeSheet(); render();
+  toast('Trag deine Werte ein und hak die Sätze ab. Ohne Pausen-Timer.', 3500);
+}
+function calEdit(id) {
+  const s = S.sessions.find(x => x.id === id); if (!s) return;
+  if (S.active) { toast('Es läuft gerade ein Training. Schließ es zuerst ab.'); return; }
+  const c = v => v == null ? '' : String(v).replace('.', ',');
+  const entries = s.entries.map(e => ({
+    uid: uid(), exId: e.exId, name: e.name || getEx(e.exId).name, type: e.type, target: e.target, rest: e.rest | 0, note: '',
+    sets: e.sets.map(z => ({ w: isW(e.type) ? c(z.w) : '', r: c(z.r), done: !!z.done })),
+    last: null, hint: null, memoLast: '', memo: e.memo || '',
+    wu: e.wu ? { w: c(e.wu.w), r: c(e.wu.r), done: true, auto: false } : null, src: null
+  }));
+  S.active = { id: s.id, planId: s.planId, extra: !!s.extra, templateId: s.templateId || null, dayId: s.dayId, dayName: s.dayName, start: Date.now(), backdate: s.start, keepEnd: s.end, origLate: s.late, entries, rest: null, noDiff: true };
+  saveActive(true); S.tab = 'train'; while (sheets.length) closeSheet(); render();
+  toast('Werte anpassen und neu speichern.', 3000);
+}
+
+Object.assign(ACT, {
+  'cal-fill': t => calFill(t.dataset.id),
+  'cal-edit': t => calEdit(t.dataset.id)
 });
 
 </script>
